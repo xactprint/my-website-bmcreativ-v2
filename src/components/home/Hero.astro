@@ -1,205 +1,97 @@
 ---
 import fr from "../../i18n/fr.json";
+import { getLangFromUrl } from "../../i18n/utils";
 
-interface Props {
-  t: typeof fr;
-}
-
+interface Props { t: typeof fr; }
 const { t } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const ui = {
+  fr: { hint: "Tirez les poignées jaunes : vous réglez le mouvement.", play: "Rejouer" },
+  ar: { hint: "اسحب المقبضين الأصفرين لتتحكم في الحركة.", play: "إعادة" },
+  en: { hint: "Drag the yellow handles to shape the motion.", play: "Replay" },
+}[lang];
 ---
 
 <section class="hero">
-  <div class="container hero__container">
-    <!-- Partie gauche : contenu textuel -->
-    <div class="hero__content">
-      <span class="hero__badge">{t.hero.badge}</span>
-
+  <div class="container hero__grid">
+    <div>
       <h1 class="hero__title">{t.hero.title}</h1>
-
       <p class="hero__description">{t.hero.description}</p>
-
       <div class="hero__actions">
-        <a href="#services" class="hero__button hero__button--primary">
-          {t.hero.ctaServices}
-          <span aria-hidden="true">→</span>
-        </a>
-
-        <a href="#contact" class="hero__button hero__button--secondary">
-          {t.hero.ctaContact}
-        </a>
+        <a href="#contact" class="btn btn--main">{t.hero.ctaContact}</a>
+        <a href="#projects" class="btn">{t.navigation.projects}</a>
       </div>
     </div>
 
-    <!-- Partie droite : illustration provisoire -->
-    <div class="hero__visual">
-      <div class="hero__visual-card">
-        <div class="hero__visual-icon">✦</div>
-
-        <div class="hero__visual-lines">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-
-        <div class="hero__visual-label">{t.meta.tagline}</div>
+    <figure class="curve" dir="ltr">
+      <svg viewBox="0 0 300 300" aria-label={ui.hint}>
+        <path class="curve__arm" />
+        <path class="curve__line" />
+        <circle class="curve__end" cx="30" cy="270" r="6" />
+        <circle class="curve__end" cx="270" cy="30" r="6" />
+        <circle class="curve__handle" tabindex="0" r="12" aria-label="P1" />
+        <circle class="curve__handle" tabindex="0" r="12" aria-label="P2" />
+      </svg>
+      <div class="curve__track"><span class="curve__ball">BM</span></div>
+      <div class="curve__bar">
+        <code></code>
+        <button type="button">{ui.play}</button>
       </div>
-    </div>
+      <figcaption dir="auto">{ui.hint}</figcaption>
+    </figure>
   </div>
 </section>
 
-<style>
-  .hero {
-    padding: 110px 0;
-    overflow: hidden;
+<script>
+  const root = document.querySelector<HTMLElement>(".curve")!;
+  const svg = root.querySelector("svg")!;
+  const handles = [...svg.querySelectorAll<SVGCircleElement>(".curve__handle")];
+  const track = root.querySelector<HTMLElement>(".curve__track")!;
+  const ball = root.querySelector<HTMLElement>(".curve__ball")!;
+  // Points de contrôle en unités cubic-bezier
+  const p = [[0.7, 0], [0.2, 1.2]];
+  const X = (x: number) => 30 + x * 240;
+  const Y = (y: number) => 270 - y * 240;
+  const easing = () => `cubic-bezier(${p.flat().map((n) => +n.toFixed(2)).join(", ")})`;
+
+  function draw() {
+    const [a, b] = p.map(([x, y]) => `${X(x)} ${Y(y)}`);
+    svg.querySelector(".curve__line")!.setAttribute("d", `M30 270C${a} ${b} 270 30`);
+    svg.querySelector(".curve__arm")!.setAttribute("d", `M30 270L${a}M270 30L${b}`);
+    handles.forEach((h, i) => {
+      h.setAttribute("cx", String(X(p[i][0])));
+      h.setAttribute("cy", String(Y(p[i][1])));
+    });
+    root.querySelector("code")!.textContent = easing();
   }
-
-  .hero__container {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    align-items: center;
-    gap: 60px;
+  function play() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    ball.animate(
+      [{ transform: "translateX(0)" }, { transform: `translateX(${track.clientWidth - ball.offsetWidth}px)` }],
+      { duration: 1400, easing: easing(), fill: "forwards" },
+    );
   }
-
-  .hero__badge {
-    display: inline-block;
-    margin-bottom: 25px;
-    padding: 8px 16px;
-    border: 1px solid var(--color-border);
-    border-radius: 30px;
-    color: var(--color-cyan);
-    font-size: 13px;
+  function move(i: number, x: number, y: number) {
+    p[i] = [Math.min(1, Math.max(0, x)), Math.min(1.3, Math.max(-0.3, y))];
+    draw();
   }
-
-  .hero__title {
-    max-width: 700px;
-    margin-bottom: 25px;
-    font-size: clamp(38px, 5vw, 62px);
-    line-height: 1.15;
-    font-weight: 800;
-  }
-
-  .hero__title span {
-    display: block;
-    color: var(--color-primary);
-  }
-
-  .hero__description {
-    max-width: 570px;
-    margin-bottom: 35px;
-    color: var(--color-text-muted);
-    font-size: 17px;
-    line-height: 1.8;
-  }
-
-  .hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-  }
-
-  .hero__button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 14px 22px;
-    border-radius: 8px;
-    font-weight: 600;
-    transition: 0.3s ease;
-  }
-
-  .hero__button--primary {
-    background: var(--color-primary);
-    color: white;
-  }
-
-  .hero__button--primary:hover {
-    background: var(--color-primary-hover);
-    transform: translateY(-3px);
-  }
-
-  .hero__button--secondary {
-    border: 1px solid var(--color-border);
-    color: var(--color-text);
-  }
-
-  .hero__button--secondary:hover {
-    border-color: var(--color-primary);
-  }
-
-  .hero__visual {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 380px;
-    border-radius: 24px;
-    background: radial-gradient(circle at center, #173b75 0%, #0d1528 65%);
-  }
-
-  .hero__visual-card {
-    width: 75%;
-    min-height: 260px;
-    padding: 35px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 18px;
-    background: rgba(17, 29, 53, 0.85);
-    box-shadow: var(--shadow-primary);
-    transform: rotate(-4deg);
-  }
-
-  .hero__visual-icon {
-    margin-bottom: 30px;
-    color: var(--color-cyan);
-    font-size: 60px;
-  }
-
-  .hero__visual-lines {
-    display: grid;
-    gap: 12px;
-    margin-bottom: 30px;
-  }
-
-  .hero__visual-lines span {
-    height: 8px;
-    border-radius: 10px;
-    background: var(--color-primary);
-  }
-
-  .hero__visual-lines span:nth-child(1) {
-    width: 90%;
-  }
-
-  .hero__visual-lines span:nth-child(2) {
-    width: 65%;
-    opacity: 0.7;
-  }
-
-  .hero__visual-lines span:nth-child(3) {
-    width: 45%;
-    opacity: 0.4;
-  }
-
-  .hero__visual-label {
-    color: var(--color-text-muted);
-    font-size: 12px;
-  }
-
-  @media (max-width: 768px) {
-    .hero {
-      padding: 75px 0;
-    }
-
-    .hero__container {
-      grid-template-columns: 1fr;
-      gap: 45px;
-    }
-
-    .hero__title {
-      font-size: clamp(36px, 9vw, 48px);
-    }
-
-    .hero__visual {
-      min-height: 300px;
-    }
-  }
-</style>
+  handles.forEach((h, i) => {
+    h.addEventListener("pointerdown", (e) => h.setPointerCapture(e.pointerId));
+    h.addEventListener("pointermove", (e) => {
+      if (!h.hasPointerCapture(e.pointerId)) return;
+      const r = svg.getBoundingClientRect();
+      move(i, (((e.clientX - r.left) / r.width) * 300 - 30) / 240, (270 - ((e.clientY - r.top) / r.height) * 300) / 240);
+    });
+    h.addEventListener("pointerup", play);
+    h.addEventListener("keydown", (e) => {
+      const d = ({ ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] } as Record<string, number[]>)[e.key];
+      if (!d) return;
+      e.preventDefault();
+      move(i, p[i][0] + d[0] * 0.05, p[i][1] + d[1] * 0.05);
+      play();
+    });
+  });
+  root.querySelector("button")!.addEventListener("click", play);
+  draw();
+  play();
+</script>
