@@ -7,6 +7,7 @@ interface Props {
 
 const { t } = Astro.props;
 
+import { existsSync } from "node:fs";
 const projects = [
   {
     number: "01",
@@ -54,7 +55,7 @@ const projects = [
           <div
             class={`project-card__visual project-card__visual--${project.visual}`}
           >
-            <div class="mockup">
+            {existsSync(`public/images/projects/${project.visual}.png`) ? <img class="shot" src={`/images/projects/${project.visual}.png`} alt={project.title} /> : <div class="mockup">
               <div class="mockup__top">
                 <span></span>
                 <span></span>
@@ -122,6 +123,8 @@ const projects = [
                 </div>
               )}
             </div>
+
+            }
 
             <span class="project-card__number">{project.number}</span>
           </div>

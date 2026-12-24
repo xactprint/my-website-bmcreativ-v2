@@ -65,6 +65,10 @@ const t = useTranslations(lang);
         {t.navigation.projects}
       </a>
 
+      <a href="#academies" class="nav__link">
+        {{ fr: "Formations", ar: "التكوين", en: "Training" }[lang]}
+      </a>
+
       <a href="#about" class="nav__link">
         {t.navigation.about}
       </a>
@@ -126,6 +130,8 @@ const t = useTranslations(lang);
     </button>
   </div>
 </header>
+
+<a class="whatsapp" href="https://wa.me/213661547273" target="_blank" rel="noopener noreferrer">WhatsApp</a>
 
 <script>
   const menuToggle = document.querySelector<HTMLButtonElement>(".menu-toggle");

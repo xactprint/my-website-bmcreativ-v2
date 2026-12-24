@@ -1,0 +1,23 @@
+---
+import { existsSync } from "node:fs";
+import fr from "../../i18n/fr.json";
+import { getLangFromUrl } from "../../i18n/utils";
+interface Props { t: typeof fr; }
+const { t } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const wa = (m: string) => `https://wa.me/213661547273?text=${encodeURIComponent(m)}`;
+const ui = {
+  fr: { title: "Formations pour les académies", text: "Développement web, design graphique, web design et motion design. Nos académies de référence :", cta: "Recevoir le programme", msg: "Bonjour, je souhaite recevoir le programme de formation." },
+  ar: { title: "تكوينات للأكاديميات", text: "تطوير الويب والتصميم الجرافيكي وتصميم المواقع والموشن ديزاين. من الأكاديميات التي عملنا معها:", cta: "احصل على البرنامج", msg: "مرحبا، أرغب في الحصول على برنامج التكوين." },
+  en: { title: "Training for academies", text: "Web development, graphic design, web design and motion design. Academies we have worked with:", cta: "Get the programme", msg: "Hello, I would like to receive the training programme." },
+}[lang];
+const academies = ["CETIC", "Ibn Rochd", "Geni-Soft", "Kampus 22", "ClicAcademy"];
+---
+<section class="section academies" id="academies">
+  <div class="container">
+    <h2>{ui.title}</h2>
+    <p class="lead">{ui.text}</p>
+    <ul dir="ltr">{academies.map((a) => <li>{a}</li>)}</ul>
+    <a class="btn btn--main" href={wa(ui.msg)}>{ui.cta}</a>
+  </div>
+</section>

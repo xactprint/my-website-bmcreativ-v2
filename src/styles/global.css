@@ -1,5 +1,5 @@
 /* BMCreativ — « La courbe » : design, mouvement, code */
-:root{--blue:#2233d6;--ink:#0b1050;--paper:#eef0ff;--white:#fff;--sun:#ffc83d;--rose:#ff7aa2;--muted:#4a5085;
+:root{--blue:#2233d6;--ink:#0b1050;--paper:#f6f7fb;--white:#fff;--sun:#ffc83d;--rose:#ff7aa2;--muted:#4a5085;
 --display:"Bricolage Grotesque","Cairo",sans-serif;--body:"Figtree","Cairo",sans-serif}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:clip}
@@ -101,3 +101,17 @@ html:not([lang=ar]) :is(h1,h2){letter-spacing:-.03em}
 .footer__grid{grid-template-columns:1fr 1fr}.service-card{grid-template-columns:1fr;gap:10px}}
 @media(max-width:560px){.services,.section{padding:68px 0}.footer__grid{grid-template-columns:1fr}.logo__text{display:none}.project-card__visual{min-height:260px}.contact__form-wrapper{padding:22px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Studio éditorial clair */
+.header,.nav{background:var(--white);color:var(--ink)}.header{border-bottom:1px solid #0b105018}.nav__link:hover{color:var(--blue)}.menu-toggle span{background:var(--ink)}
+.hero{background:var(--paper);color:var(--ink)}.hero__title{font-size:clamp(38px,5vw,66px)}.hero__description,.lead{color:var(--muted);margin:22px 0 30px;max-width:56ch}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}.actions{display:flex;flex-wrap:wrap;gap:12px}
+.product img,.shot{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 24px 60px #0b105026}.shot{width:86%}.product figcaption{margin-top:14px;font-size:14px;color:var(--muted)}
+.slot{display:grid;place-content:center;text-align:center;aspect-ratio:4/3;border:2px dashed #0b105040;border-radius:14px;font:800 28px var(--display)}.slot small{font:13px var(--body);color:var(--muted)}
+.project-card__visual,.project-card__visual--commerce,.project-card__visual--pharmacy{background:#e4e7f7}
+.solutions{background:var(--white);color:var(--ink)}.solution-card,.solution-card:nth-child(n){background:var(--paper);color:var(--ink);border-top:4px solid var(--blue)}
+.academies{background:var(--white)}.academies ul{display:flex;flex-wrap:wrap;list-style:none;gap:16px 44px;margin-bottom:36px;font:800 clamp(26px,3.6vw,44px) var(--display);color:var(--blue)}
+.motion{background:var(--blue);color:var(--white)}.motion .lead{color:#dfe2ff}.reel{display:block;width:100%;margin-bottom:20px;border-radius:14px}
+.contact{background:var(--ink)}
+.whatsapp{position:fixed;z-index:30;bottom:18px;inset-inline-end:18px;padding:12px 20px;border-radius:30px;background:#0b7a4b;color:#fff;font-weight:600}
+@media(max-width:1000px){.split{grid-template-columns:minmax(0,1fr)}}
