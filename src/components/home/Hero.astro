@@ -1,31 +1,85 @@
 ---
 import { existsSync } from "node:fs";
-import fr from "../../i18n/fr.json";
-import { getLangFromUrl } from "../../i18n/utils";
-interface Props { t: typeof fr; }
+import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+import { getUI } from "../../i18n/ui";
+import Seal from "../common/Seal.astro";
+
+interface Props {
+  t: ReturnType<typeof useTranslations>;
+}
+
 const { t } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
-const wa = (m: string) => `https://wa.me/213661547273?text=${encodeURIComponent(m)}`;
-const ui = {
-  fr: { title: "Nous concevons des logiciels. Et nous formons ceux qui les créent.", demo: "Demander une démo", msg: "Bonjour, je souhaite une démo." },
-  ar: { title: "نصمم البرمجيات، ونكوّن من يصنعونها.", demo: "اطلب عرضا تجريبيا", msg: "مرحبا، أرغب في عرض تجريبي." },
-  en: { title: "We build software. And we train the people who make it.", demo: "Request a demo", msg: "Hello, I would like a demo." },
-}[lang];
+const ui = getUI(lang);
 const shot = existsSync("public/images/projects/invoice.png");
 ---
+
 <section class="hero">
-  <div class="container split">
-    <div>
-      <h1 class="hero__title">{ui.title}</h1>
-      <p class="hero__description">{t.hero.description}</p>
-      <div class="actions">
-        <a class="btn btn--main" href={wa(ui.msg)}>{ui.demo}</a>
-        <a class="btn" href="#projects">{t.navigation.projects}</a>
+  <div class="container">
+    <div class="hero__grid">
+      <div class="hero__content">
+        <span class="eyebrow hero__eyebrow">{ui.hero.eyebrow}</span>
+        <h1 class="hero__title">
+          <span>{ui.hero.titleLead}</span>
+          <em>{ui.hero.titleEmphasis}</em>
+        </h1>
+        <p class="lead hero__desc">{t.hero.description}</p>
+        <div class="hero__actions">
+          <a class="btn btn--gold" href="#contact">
+            {ui.hero.ctaPrimary}
+            <span class="btn__arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn--ghost" href="#projects">
+            {ui.hero.ctaSecondary}
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__plate">
+        <figure class="plate" dir="ltr">
+          <div class="plate__inner">
+            <div class="plate__top">
+              <Seal class="plate__seal" tone="light" />
+              <span class="mono">{ui.hero.plateLabel}</span>
+            </div>
+            <div class="plate__visual">
+              {
+                shot ? (
+                  <img src="/images/projects/invoice.png" alt={ui.hero.plateCaption} />
+                ) : (
+                  <div class="mockup">
+                    <div class="mockup__top">
+                      <i></i><i></i><i></i>
+                      <small>Hissabi Free</small>
+                    </div>
+                    <div class="mockup__content">
+                      <div class="mockup__title">Tableau de bord</div>
+                      <div class="mockup__stats"><span></span><span></span><span></span></div>
+                      <div class="mockup__line"></div>
+                      <div class="mockup__line short"></div>
+                      <div class="mockup__document"><div></div><div></div><div></div></div>
+                    </div>
+                  </div>
+                )
+              }
+            </div>
+            <figcaption class="plate__caption">
+              <strong>{ui.hero.plateCaption}</strong>
+              <span class="mono">BMCreativ</span>
+            </figcaption>
+            <p class="plate__note">{ui.hero.plateNote}</p>
+          </div>
+        </figure>
       </div>
     </div>
-    <figure class="product">
-      {shot ? <img src="/images/projects/invoice.png" alt="Hissabi Free" /> : <div class="slot">Hissabi Free<small>public/images/projects/invoice.png</small></div>}
-      <figcaption>{t.projects.hissabi.description}</figcaption>
-    </figure>
+
+    <div class="hero__metrics">
+      {ui.hero.metrics.map((metric) => (
+        <div class="metric">
+          <span class="metric__value">{metric.value}</span>
+          <span class="metric__label">{metric.label}</span>
+        </div>
+      ))}
+    </div>
   </div>
 </section>

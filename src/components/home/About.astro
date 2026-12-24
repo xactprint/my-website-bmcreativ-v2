@@ -1,75 +1,53 @@
 ---
-import fr from "../../i18n/fr.json";
+import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+import { getUI } from "../../i18n/ui";
 
 interface Props {
-  t: typeof fr;
+  t: ReturnType<typeof useTranslations>;
 }
 
 const { t } = Astro.props;
+const ui = getUI(getLangFromUrl(Astro.url));
 
 const expertise = [
-  {
-    number: "01",
-    title: t.about.expertiseItems.technology.title,
-    description: t.about.expertiseItems.technology.description,
-  },
-  {
-    number: "02",
-    title: t.about.expertiseItems.design.title,
-    description: t.about.expertiseItems.design.description,
-  },
-  {
-    number: "03",
-    title: t.about.expertiseItems.training.title,
-    description: t.about.expertiseItems.training.description,
-  },
+  t.about.expertiseItems.technology,
+  t.about.expertiseItems.design,
+  t.about.expertiseItems.training,
 ];
 ---
 
-<section class="about section" id="about">
+<section class="section" id="about">
   <div class="container">
-    <div class="about__grid">
-      <!-- Présentation -->
-      <div class="about__content">
-        <span class="about__badge">{t.about.title}</span>
+    <div class="section__head">
+      <span class="eyebrow" dir="ltr">{ui.about.index} / {ui.about.eyebrow}</span>
+      <div>
+        <h2 class="section__title">{ui.about.title}</h2>
+      </div>
+    </div>
 
-        <h2>
-          {t.about.experience}
-          <span>{t.about.headline}</span>
-        </h2>
-
-        <p class="about__intro">{t.about.description}</p>
-
-        <p class="about__text">{t.about.paragraph1}</p>
-
-        <p class="about__text">{t.about.paragraph2}</p>
-
-        <a href="#contact" class="about__cta">
-          {t.projects.cta}
+    <div class="maison__grid">
+      <div>
+        <p class="maison__text">{t.about.description}</p>
+        <p class="maison__text">{t.about.paragraph1}</p>
+        <p class="maison__text">{t.about.paragraph2}</p>
+        <a href="#contact" class="text-link maison__cta">
+          {ui.about.cta}
           <span aria-hidden="true">→</span>
         </a>
       </div>
 
-      <!-- Expertise -->
-      <div class="about__expertise">
-        <div class="about__experience">
-          <strong>
-            20<span>+</span>
-          </strong>
-          <div>
-            <b>{t.about.experienceLabel}</b>
-            <small>{t.about.experienceDescription}</small>
-          </div>
+      <div>
+        <div class="maison__figure">
+          <strong>20+</strong>
+          <small>{ui.about.experienceCaption}</small>
         </div>
 
-        <div class="about__expertise-list">
+        <span class="eyebrow expertise__label">{ui.about.expertiseLabel}</span>
+        <div>
           {expertise.map((item) => (
-            <article class="expertise-item">
-              <span class="expertise-item__number">{item.number}</span>
-              <div>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </div>
+            <article class="expertise__item">
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
             </article>
           ))}
         </div>
@@ -77,4 +55,3 @@ const expertise = [
     </div>
   </div>
 </section>
-

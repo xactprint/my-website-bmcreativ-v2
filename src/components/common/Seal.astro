@@ -1,0 +1,31 @@
+---
+interface Props {
+  class?: string;
+  tone?: "ink" | "light";
+}
+
+const { class: className = "brand__seal", tone = "ink" } = Astro.props;
+const color = tone === "light" ? "#fffdf9" : "#0c1423";
+---
+
+<svg
+  class={className}
+  viewBox="0 0 64 64"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+>
+  <rect x="2.5" y="2.5" width="59" height="59" stroke={color} stroke-opacity="0.45" />
+  <rect x="7.5" y="7.5" width="49" height="49" stroke="#b9924a" />
+  <path d="M32 2.5V7.5M32 56.5V61.5M2.5 32H7.5M56.5 32H61.5" stroke="#b9924a" />
+  <text
+    x="32"
+    y="42"
+    text-anchor="middle"
+    font-family="Cormorant Garamond, Georgia, serif"
+    font-size="30"
+    font-weight="600"
+    letter-spacing="-1"
+    fill={color}
+  >BM</text>
+</svg>

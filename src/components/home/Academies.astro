@@ -1,23 +1,44 @@
 ---
-import { existsSync } from "node:fs";
-import fr from "../../i18n/fr.json";
-import { getLangFromUrl } from "../../i18n/utils";
-interface Props { t: typeof fr; }
+import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+import { getUI } from "../../i18n/ui";
+
+interface Props {
+  t: ReturnType<typeof useTranslations>;
+}
+
 const { t } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
+const ui = getUI(lang);
 const wa = (m: string) => `https://wa.me/213661547273?text=${encodeURIComponent(m)}`;
-const ui = {
-  fr: { title: "Formations pour les académies", text: "Développement web, design graphique, web design et motion design. Nos académies de référence :", cta: "Recevoir le programme", msg: "Bonjour, je souhaite recevoir le programme de formation." },
-  ar: { title: "تكوينات للأكاديميات", text: "تطوير الويب والتصميم الجرافيكي وتصميم المواقع والموشن ديزاين. من الأكاديميات التي عملنا معها:", cta: "احصل على البرنامج", msg: "مرحبا، أرغب في الحصول على برنامج التكوين." },
-  en: { title: "Training for academies", text: "Web development, graphic design, web design and motion design. Academies we have worked with:", cta: "Get the programme", msg: "Hello, I would like to receive the training programme." },
-}[lang];
+
 const academies = ["CETIC", "Ibn Rochd", "Geni-Soft", "Kampus 22", "ClicAcademy"];
+const message = {
+  fr: "Bonjour, je souhaite recevoir le programme de formation.",
+  ar: "مرحبا، أرغب في الحصول على برنامج التكوين.",
+  en: "Hello, I would like to receive the training programme.",
+}[lang];
 ---
-<section class="section academies" id="academies">
+
+<section class="section section--paper" id="academies">
   <div class="container">
-    <h2>{ui.title}</h2>
-    <p class="lead">{ui.text}</p>
-    <ul dir="ltr">{academies.map((a) => <li>{a}</li>)}</ul>
-    <a class="btn btn--main" href={wa(ui.msg)}>{ui.cta}</a>
+    <div class="section__head">
+      <span class="eyebrow" dir="ltr">{ui.academies.index} / {ui.academies.eyebrow}</span>
+      <div>
+        <h2 class="section__title">{ui.academies.title}</h2>
+        <p class="lead section__subtitle">{ui.academies.subtitle}</p>
+      </div>
+    </div>
+
+    <p class="eyebrow partners__caption">{ui.academies.caption}</p>
+    <ul class="partners__list" dir="ltr">
+      {academies.map((academy) => <li>{academy}</li>)}
+    </ul>
+
+    <div class="partners__action">
+      <a class="btn btn--solid" href={wa(message)}>
+        {ui.academies.cta}
+        <span class="btn__arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
   </div>
 </section>

@@ -2,6 +2,7 @@
 import MainLayout from "../../layouts/MainLayout.astro";
 
 import Hero from "../../components/home/Hero.astro";
+import Manifesto from "../../components/home/Manifesto.astro";
 import Academies from "../../components/home/Academies.astro";
 import Motion from "../../components/home/Motion.astro";
 import Services from "../../components/home/Services.astro";
@@ -23,6 +24,7 @@ const t = useTranslations(lang);
 >
   <main>
     <Hero t={t} />
+    <Manifesto />
     <Projects t={t} />
     <Solutions t={t} />
     <Services t={t} />

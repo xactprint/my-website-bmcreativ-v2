@@ -1,38 +1,38 @@
 ---
-import fr from "../../i18n/fr.json";
+import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+import { getUI } from "../../i18n/ui";
 
 interface Props {
-  t: typeof fr;
+  t: ReturnType<typeof useTranslations>;
 }
 
 const { t } = Astro.props;
+const ui = getUI(getLangFromUrl(Astro.url));
 
 const email = "contact@bmcreativ.com";
 const whatsapp = "213661547273";
 ---
 
-<section class="contact section" id="contact">
+<section class="section section--dark" id="contact">
   <div class="container">
-    <div class="contact__heading">
-      <span>{t.contact.eyebrow}</span>
-
-      <h2>
-        {t.contact.headingLine}
-        <strong>{t.contact.headingHighlight}</strong>
-      </h2>
-
-      <p>{t.contact.subtitle}</p>
+    <div class="contact__head">
+      <div>
+        <span class="eyebrow" dir="ltr">{ui.contact.index} / {ui.contact.eyebrow}</span>
+        <h2 class="contact__title">
+          {ui.contact.headingLead}
+          <em>{ui.contact.headingEmphasis}</em>
+        </h2>
+      </div>
+      <p class="lead">{t.contact.subtitle}</p>
     </div>
 
     <div class="contact__grid">
-      <!-- Informations de contact -->
       <div class="contact__info">
         <h3>{t.contact.infoTitle}</h3>
-
         <p>{t.contact.infoDescription}</p>
 
         <a class="contact__item" href={`mailto:${email}`}>
-          <span class="contact__icon">✉</span>
+          <span class="contact__icon" aria-hidden="true">✉</span>
           <span>
             <small>{t.contact.emailLabel}</small>
             <strong>{email}</strong>
@@ -45,7 +45,7 @@ const whatsapp = "213661547273";
           target="_blank"
           rel="noopener noreferrer"
         >
-          <span class="contact__icon">◉</span>
+          <span class="contact__icon" aria-hidden="true">◉</span>
           <span>
             <small>{t.contact.whatsappLabel}</small>
             <strong>{t.contact.whatsappAction}</strong>
@@ -53,21 +53,17 @@ const whatsapp = "213661547273";
         </a>
 
         <div class="contact__item">
-          <span class="contact__icon">⌖</span>
+          <span class="contact__icon" aria-hidden="true">⌖</span>
           <span>
             <small>{t.contact.locationLabel}</small>
             <strong>{t.contact.locationValue}</strong>
           </span>
         </div>
 
-        <div class="contact__note">
-          <span>✦</span>
-          <p>{t.contact.note}</p>
-        </div>
+        <p class="contact__note"><span aria-hidden="true">✦</span>{t.contact.note}</p>
       </div>
 
-      <!-- Formulaire -->
-      <div class="contact__form-wrapper">
+      <div class="contact__form-wrap">
         <h3>{t.contact.formTitle}</h3>
 
         <form
@@ -78,68 +74,37 @@ const whatsapp = "213661547273";
           data-label-subject={t.contact.bodySubject}
           data-label-message={t.contact.bodyMessage}
         >
-          <div class="form__group">
+          <div class="field">
             <label for="name">{t.contact.nameLabel}</label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              placeholder={t.contact.name}
-              required
-            />
+            <input type="text" id="name" name="name" placeholder={t.contact.name} required />
           </div>
 
-          <div class="form__group">
+          <div class="field">
             <label for="email">{t.contact.emailFieldLabel}</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              placeholder="exemple@email.com"
-              required
-            />
+            <input type="email" id="email" name="email" placeholder="exemple@email.com" required />
           </div>
 
-          <div class="form__group">
+          <div class="field">
             <label for="subject">{t.contact.subjectLabel}</label>
-
             <select id="subject" name="subject" required>
               <option value="">{t.contact.subjectPlaceholder}</option>
-              <option value={t.contact.subjectWeb}>
-                {t.contact.subjectWeb}
-              </option>
-              <option value={t.contact.subjectDesign}>
-                {t.contact.subjectDesign}
-              </option>
-              <option value={t.contact.subjectTraining}>
-                {t.contact.subjectTraining}
-              </option>
-              <option value={t.contact.subjectCreative}>
-                {t.contact.subjectCreative}
-              </option>
-              <option value={t.contact.subjectOther}>
-                {t.contact.subjectOther}
-              </option>
+              <option value={t.contact.subjectWeb}>{t.contact.subjectWeb}</option>
+              <option value={t.contact.subjectDesign}>{t.contact.subjectDesign}</option>
+              <option value={t.contact.subjectTraining}>{t.contact.subjectTraining}</option>
+              <option value={t.contact.subjectCreative}>{t.contact.subjectCreative}</option>
+              <option value={t.contact.subjectOther}>{t.contact.subjectOther}</option>
             </select>
           </div>
 
-          <div class="form__group">
+          <div class="field">
             <label for="message">{t.contact.messageLabel}</label>
-
-            <textarea
-              id="message"
-              name="message"
-              rows="5"
-              placeholder={t.contact.message}
-              required
-            ></textarea>
+            <textarea id="message" name="message" rows="4" placeholder={t.contact.message} required></textarea>
           </div>
 
-          <button type="submit" class="contact__submit">
-            {t.contact.submit}
-            <span aria-hidden="true">→</span>
+          <button type="submit" class="btn btn--gold contact__submit">
+            {ui.contact.cta}
+            <span class="btn__arrow" aria-hidden="true">→</span>
           </button>
-
           <p class="contact__form-note">{t.contact.formNote}</p>
         </form>
       </div>
@@ -154,12 +119,10 @@ const whatsapp = "213661547273";
     event.preventDefault();
 
     const formData = new FormData(contactForm);
-
     const name = String(formData.get("name") ?? "");
     const senderEmail = String(formData.get("email") ?? "");
     const subject = String(formData.get("subject") ?? "");
     const message = String(formData.get("message") ?? "");
-
     const labels = contactForm.dataset;
 
     const body = [
@@ -172,11 +135,8 @@ const whatsapp = "213661547273";
     ].join("\n");
 
     const mailto = new URL("mailto:contact@bmcreativ.com");
-
     mailto.searchParams.set("subject", `[BMCreativ] ${subject}`);
     mailto.searchParams.set("body", body);
-
     window.location.href = mailto.toString();
   });
 </script>
-

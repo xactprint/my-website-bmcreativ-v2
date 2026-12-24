@@ -1,68 +1,57 @@
 ---
-import fr from "../../i18n/fr.json";
+import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+import { getUI } from "../../i18n/ui";
 
 interface Props {
-  t: typeof fr;
+  t: ReturnType<typeof useTranslations>;
 }
 
 const { t } = Astro.props;
+const ui = getUI(getLangFromUrl(Astro.url));
 
 const solutions = [
   {
     number: "01",
-    icon: "⌘",
     title: t.solutions.webApps.title,
     description: t.solutions.webApps.description,
     tags: ["Web Apps", "SaaS", "PWA"],
-    color: "blue",
   },
   {
     number: "02",
-    icon: "▦",
     title: t.solutions.management.title,
     description: t.solutions.management.description,
     tags: ["ERP", "Stock", "Facturation"],
-    color: "cyan",
   },
   {
     number: "03",
-    icon: "✳",
     title: t.solutions.automation.title,
     description: t.solutions.automation.description,
     tags: ["IA", "Workflows", "Automatisation"],
-    color: "purple",
   },
 ];
 ---
 
-<section class="solutions section" id="solutions">
+<section class="section section--dark" id="solutions">
   <div class="container">
-    <div class="section-heading">
-      <span class="section-heading__badge">{t.solutions.title}</span>
-
-      <h2>{t.solutions.subtitle}</h2>
+    <div class="section__head">
+      <span class="eyebrow" dir="ltr">{ui.solutions.index} / {ui.solutions.eyebrow}</span>
+      <div>
+        <h2 class="section__title">{ui.solutions.title}</h2>
+        <p class="lead section__subtitle">{ui.solutions.subtitle}</p>
+      </div>
     </div>
 
-    <div class="solutions__grid">
+    <div class="systems__grid">
       {solutions.map((solution) => (
-        <article class={`solution-card solution-card--${solution.color}`}>
-          <div class="solution-card__top">
-            <span class="solution-card__icon">{solution.icon}</span>
-            <span class="solution-card__number">{solution.number}</span>
-          </div>
-
+        <article class="system">
+          <span class="system__number" dir="ltr">{solution.number}</span>
           <h3>{solution.title}</h3>
-
           <p>{solution.description}</p>
-
-          <div class="solution-card__tags">
-            {solution.tags.map((tag) => (
-              <span>{tag}</span>
-            ))}
+          <div class="system__tags">
+            {solution.tags.map((tag) => <span>{tag}</span>)}
           </div>
-
-          <a href="#contact" class="solution-card__link">
-            {t.projects.cta}
+          <a href="#contact" class="text-link">
+            {ui.solutions.cta}
             <span aria-hidden="true">→</span>
           </a>
         </article>
@@ -70,4 +59,3 @@ const solutions = [
     </div>
   </div>
 </section>
-

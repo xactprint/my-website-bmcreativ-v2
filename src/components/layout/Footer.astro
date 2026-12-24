@@ -1,79 +1,58 @@
 ---
-import fr from "../../i18n/fr.json";
-import { getLangFromUrl } from "../../i18n/utils";
+import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+import { getUI } from "../../i18n/ui";
+import Seal from "../common/Seal.astro";
 
 interface Props {
-  t: typeof fr;
+  t: ReturnType<typeof useTranslations>;
 }
 
 const { t } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const ui = getUI(lang);
 ---
 
 <footer class="footer" id="footer">
   <div class="container">
     <div class="footer__grid">
-      <!-- Présentation -->
       <div class="footer__brand">
-        <a href={`/${getLangFromUrl(Astro.url)}/`} class="footer__logo">
-          <span class="footer__logo-bm">BM</span>
-          <span>Creativ</span>
+        <a href={`/${lang}/`} class="footer__logo">
+          <Seal class="footer__seal" tone="light" />
+          <span class="footer__logo-text">BM <em>Creativ</em></span>
         </a>
-
-        <p>{t.footer.description}</p>
-
-        <span class="footer__tagline">{t.meta.tagline}</span>
+        <p class="footer__desc">{t.meta.tagline}</p>
+        <p class="footer__colophon eyebrow">{ui.footer.colophon}</p>
       </div>
 
-      <!-- Navigation -->
       <div class="footer__column">
         <h3>{t.footer.navigation}</h3>
-
         <a href="#top">{t.navigation.home}</a>
-        <a href="#services">{t.navigation.services}</a>
-        <a href="#solutions">{t.navigation.solutions}</a>
         <a href="#projects">{t.navigation.projects}</a>
+        <a href="#solutions">{t.navigation.solutions}</a>
+        <a href="#services">{t.navigation.services}</a>
         <a href="#about">{t.navigation.about}</a>
       </div>
 
-      <!-- Services -->
       <div class="footer__column">
         <h3>{t.footer.services}</h3>
-
         <a href="#services">{t.services.web.title}</a>
         <a href="#services">{t.services.design.title}</a>
         <a href="#services">{t.services.training.title}</a>
         <a href="#services">{t.services.creative.title}</a>
       </div>
 
-      <!-- Contact -->
       <div class="footer__column">
         <h3>{t.footer.contact}</h3>
-
         <a href="mailto:contact@bmcreativ.com">contact@bmcreativ.com</a>
-
-        <a
-          href="https://www.bmcreativ.com"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          www.bmcreativ.com
-        </a>
-
-        <a href="#contact">{t.contact.title}</a>
+        <a href="https://wa.me/213661547273" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <p>{t.contact.locationValue}</p>
+        <p>{ui.footer.established}</p>
       </div>
     </div>
 
     <div class="footer__bottom">
-      <p>
-        © {new Date().getFullYear()} BMCreativ.
-        {t.footer.copyright}
-      </p>
-
-      <p>
-        {t.footer.madeWith}
-        <strong>BMCreativ</strong>.
-      </p>
+      <p>© {new Date().getFullYear()} BMCreativ. {t.footer.copyright}</p>
+      <p>www.bmcreativ.com</p>
     </div>
   </div>
 </footer>
-

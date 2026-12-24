@@ -1,171 +1,117 @@
 ---
 import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+import { getUI } from "../../i18n/ui";
+import Seal from "../common/Seal.astro";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const ui = getUI(lang);
+
+const links = [
+  { href: `/${lang}/`, label: t.navigation.home, index: "—" },
+  { href: "#projects", label: t.navigation.projects, index: "01" },
+  { href: "#solutions", label: t.navigation.solutions, index: "02" },
+  { href: "#services", label: t.navigation.services, index: "03" },
+  {
+    href: "#academies",
+    label: { fr: "Formations", ar: "التكوين", en: "Training" }[lang],
+    index: "04",
+  },
+  { href: "#about", label: t.navigation.about, index: "06" },
+  { href: "#contact", label: t.navigation.contact, index: "07" },
+];
 ---
 
 <header class="header" id="top">
-  <div class="container header__container">
-    <!-- Logo BMCreativ -->
-    <a
-      href={`/${lang}/`}
-      class="logo"
-      aria-label={`BMCreativ - ${t.navigation.home}`}
-    >
-      <svg
-        class="logo__symbol"
-        viewBox="0 0 48 48"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <path
-          d="M24 3L44 14.5V33.5L24 45L4 33.5V14.5L24 3Z"
-          stroke="currentColor"
-          stroke-width="2.5"
-        />
-        <path
-          d="M15 32V16H22C26 16 28 18 28 21C28 23 27 24 25 25C28 25.5 30 27 30 29.5C30 33 27 35 22 35H15"
-          stroke="#FFFFFF"
-          stroke-width="2.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-        <path
-          d="M34 17L39 24L34 31"
-          stroke="#FFC83D"
-          stroke-width="2.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-      </svg>
-
-      <span class="logo__text">
-        <strong>BM</strong>
-        <span>Creativ</span>
-      </span>
+  <div class="container header__inner">
+    <a href={`/${lang}/`} class="brand" aria-label={`BMCreativ — ${t.navigation.home}`}>
+      <Seal class="brand__seal" />
+      <span class="brand__name"><strong>BM</strong> <span>Creativ</span></span>
     </a>
 
-    <!-- Navigation principale -->
     <nav class="nav" id="main-navigation" aria-label={t.navigation.label}>
-      <a href={`/${lang}/`} class="nav__link">
-        {t.navigation.home}
-      </a>
-
-      <a href="#services" class="nav__link">
-        {t.navigation.services}
-      </a>
-
-      <a href="#solutions" class="nav__link">
-        {t.navigation.solutions}
-      </a>
-
-      <a href="#projects" class="nav__link">
-        {t.navigation.projects}
-      </a>
-
-      <a href="#academies" class="nav__link">
-        {{ fr: "Formations", ar: "التكوين", en: "Training" }[lang]}
-      </a>
-
-      <a href="#about" class="nav__link">
-        {t.navigation.about}
-      </a>
-
-      <a href="#contact" class="nav__link">
-        {t.navigation.contact}
-      </a>
+      {links.map((link, i) => (
+        <a
+          href={link.href}
+          class="nav__link"
+          aria-current={i === 0 ? "page" : undefined}
+        >
+          <span class="nav__index" dir="ltr">{link.index}</span>{link.label}
+        </a>
+      ))}
     </nav>
 
-    <!-- Sélecteur de langue -->
-    <div class="language" aria-label="Language selector">
-      <a
-        href="/fr/"
-        class:list={[
-          "language__link",
-          { "language__link--active": lang === "fr" },
-        ]}
-        aria-current={lang === "fr" ? "page" : undefined}
-      >
-        FR
-      </a>
+    <div class="header__tools">
+      <div class="lang" aria-label="Language selector">
+        <a
+          href="/fr/"
+          class:list={["lang__link", { "lang__link--active": lang === "fr" }]}
+          aria-current={lang === "fr" ? "page" : undefined}
+        >FR</a>
+        <a
+          href="/ar/"
+          class:list={["lang__link", { "lang__link--active": lang === "ar" }]}
+          aria-current={lang === "ar" ? "page" : undefined}
+        >AR</a>
+        <a
+          href="/en/"
+          class:list={["lang__link", { "lang__link--active": lang === "en" }]}
+          aria-current={lang === "en" ? "page" : undefined}
+        >EN</a>
+      </div>
 
       <a
-        href="/ar/"
-        class:list={[
-          "language__link",
-          { "language__link--active": lang === "ar" },
-        ]}
-        aria-current={lang === "ar" ? "page" : undefined}
+        class="btn btn--solid header__cta"
+        href="https://wa.me/213661547273"
+        target="_blank"
+        rel="noopener noreferrer"
       >
-        AR
+        {ui.header.cta}
       </a>
 
-      <a
-        href="/en/"
-        class:list={[
-          "language__link",
-          { "language__link--active": lang === "en" },
-        ]}
-        aria-current={lang === "en" ? "page" : undefined}
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label={t.navigation.openMenu}
+        aria-expanded="false"
+        aria-controls="main-navigation"
+        data-open-label={t.navigation.openMenu}
+        data-close-label={t.navigation.closeMenu}
       >
-        EN
-      </a>
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </div>
-
-    <!-- Menu mobile -->
-    <button
-      class="menu-toggle"
-      type="button"
-      aria-label={t.navigation.openMenu}
-      aria-expanded="false"
-      aria-controls="main-navigation"
-      data-open-label={t.navigation.openMenu}
-      data-close-label={t.navigation.closeMenu}
-    >
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
   </div>
 </header>
 
-<a class="whatsapp" href="https://wa.me/213661547273" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-
 <script>
   const menuToggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
-
   const navigation = document.querySelector<HTMLElement>(".nav");
 
   if (menuToggle && navigation) {
     menuToggle.addEventListener("click", () => {
       const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-
       menuToggle.setAttribute("aria-expanded", String(!isOpen));
-
       menuToggle.setAttribute(
         "aria-label",
         isOpen
           ? (menuToggle.dataset.openLabel ?? "Open menu")
           : (menuToggle.dataset.closeLabel ?? "Close menu"),
       );
-
       navigation.classList.toggle("nav--open", !isOpen);
     });
 
     navigation.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
         menuToggle.setAttribute("aria-expanded", "false");
-
         menuToggle.setAttribute(
           "aria-label",
           menuToggle.dataset.openLabel ?? "Open menu",
         );
-
         navigation.classList.remove("nav--open");
       });
     });
   }
 </script>
-

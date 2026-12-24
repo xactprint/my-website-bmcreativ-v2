@@ -1,0 +1,14 @@
+---
+import { getLangFromUrl } from "../../i18n/utils";
+import { getUI } from "../../i18n/ui";
+
+const ui = getUI(getLangFromUrl(Astro.url));
+---
+
+<section class="manifesto" aria-label={ui.manifesto.label}>
+  <div class="container manifesto__inner">
+    <span class="eyebrow">{ui.manifesto.label}</span>
+    <blockquote class="manifesto__quote">« {ui.manifesto.quote} »</blockquote>
+    <p class="mono manifesto__signature">{ui.manifesto.signature}</p>
+  </div>
+</section>

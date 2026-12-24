@@ -1,52 +1,64 @@
 ---
 import { existsSync } from "node:fs";
-import fr from "../../i18n/fr.json";
-import { getLangFromUrl } from "../../i18n/utils";
-interface Props { t: typeof fr; }
+import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+import { getUI } from "../../i18n/ui";
+
+interface Props {
+  t: ReturnType<typeof useTranslations>;
+}
+
 const { t } = Astro.props;
-const lang = getLangFromUrl(Astro.url);
-const wa = (m: string) => `https://wa.me/213661547273?text=${encodeURIComponent(m)}`;
-const ui = {
-  fr: { title: "Design et motion", text: "Identités visuelles, interfaces et animations.", cta: "Parler de votre projet", hint: "Tirez les poignées jaunes : vous réglez le mouvement.", play: "Rejouer" },
-  ar: { title: "التصميم والموشن", text: "هويات بصرية وواجهات ورسوم متحركة.", cta: "حدثنا عن مشروعك", hint: "اسحب المقبضين الأصفرين لتتحكم في الحركة.", play: "إعادة" },
-  en: { title: "Design and motion", text: "Visual identities, interfaces and animation.", cta: "Tell us about your project", hint: "Drag the yellow handles to shape the motion.", play: "Replay" },
-}[lang];
+const ui = getUI(getLangFromUrl(Astro.url));
 const reel = existsSync("public/videos/showreel.mp4");
 ---
-<section class="section motion" id="motion">
-  <div class="container split">
-    <div>
-      <h2>{ui.title}</h2>
-      <p class="lead">{ui.text}</p>
-      {reel && <video class="reel" src="/videos/showreel.mp4" controls preload="metadata" />}
-      <a class="btn" href="#contact">{ui.cta}</a>
-    </div>
-    <figure class="curve" dir="ltr">
-      <svg viewBox="0 0 300 300" aria-label={ui.hint}>
-        <path class="curve__arm" />
-        <path class="curve__line" />
-        <circle class="curve__end" cx="30" cy="270" r="6" />
-        <circle class="curve__end" cx="270" cy="30" r="6" />
-        <circle class="curve__handle" tabindex="0" r="12" aria-label="P1" />
-        <circle class="curve__handle" tabindex="0" r="12" aria-label="P2" />
-      </svg>
-      <div class="curve__track"><span class="curve__ball">BM</span></div>
-      <div class="curve__bar">
-        <code></code>
-        <button type="button">{ui.play}</button>
+
+<section class="section section--dark" id="motion">
+  <div class="container">
+    <div class="section__head">
+      <span class="eyebrow" dir="ltr">{ui.motion.index} / {ui.motion.eyebrow}</span>
+      <div>
+        <h2 class="section__title">{ui.motion.title}</h2>
+        <p class="lead section__subtitle">{ui.motion.subtitle}</p>
       </div>
-      <figcaption dir="auto">{ui.hint}</figcaption>
-    </figure>
+    </div>
+
+    <div class="atelier__grid">
+      <div>
+        <span class="eyebrow">{t.meta.tagline}</span>
+        {reel && <video class="atelier__reel" src="/videos/showreel.mp4" controls preload="metadata" />}
+        <div class="atelier__actions">
+          <a class="btn btn--gold" href="#contact">{ui.motion.cta}</a>
+        </div>
+      </div>
+
+      <div class="atelier__panel" dir="ltr">
+        <div class="atelier__stage">
+          <svg class="curve-svg" viewBox="0 0 300 300" aria-label={ui.motion.hint}>
+            <path class="curve__arm" />
+            <path class="curve__line" />
+            <circle class="curve__end" cx="30" cy="270" r="4" />
+            <circle class="curve__end" cx="270" cy="30" r="4" />
+            <circle class="curve__handle" tabindex="0" r="10" aria-label="P1" />
+            <circle class="curve__handle" tabindex="0" r="10" aria-label="P2" />
+          </svg>
+        </div>
+        <div class="curve__track"><span class="curve__ball">BM</span></div>
+        <div class="curve__bar">
+          <code></code>
+          <button type="button">{ui.motion.play}</button>
+        </div>
+        <p class="atelier__caption">{ui.motion.hint}</p>
+      </div>
+    </div>
   </div>
 </section>
 
 <script>
-  const root = document.querySelector<HTMLElement>(".curve")!;
+  const root = document.querySelector<HTMLElement>(".atelier__panel")!;
   const svg = root.querySelector("svg")!;
   const handles = [...svg.querySelectorAll<SVGCircleElement>(".curve__handle")];
   const track = root.querySelector<HTMLElement>(".curve__track")!;
   const ball = root.querySelector<HTMLElement>(".curve__ball")!;
-  // Points de contrôle en unités cubic-bezier
   const p = [[0.7, 0], [0.2, 1.2]];
   const X = (x: number) => 30 + x * 240;
   const Y = (y: number) => 270 - y * 240;
