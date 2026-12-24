@@ -1,0 +1,111 @@
+---
+import "../styles/global.css";
+import Header from "../components/layout/Header.astro";
+import Footer from "../components/layout/Footer.astro";
+import { useTranslations } from "../i18n/utils";
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: "fr" | "ar" | "en";
+}
+
+const {
+  title = "BMCreativ | Digital Solutions & Creative Technologies",
+  description = "BMCreativ accompagne les entreprises dans leur transformation digitale : développement web, design et formation professionnelle.",
+  lang = "fr",
+} = Astro.props;
+
+// Direction d'affichage
+const direction = lang === "ar" ? "rtl" : "ltr";
+
+// Domaine officiel
+const siteUrl = "https://www.bmcreativ.com";
+
+// URL canonique de la page
+const canonicalURL = new URL(`/${lang}/`, siteUrl);
+
+// Versions linguistiques
+const languages = {
+  "fr-DZ": "/fr/",
+  "ar-DZ": "/ar/",
+  en: "/en/",
+  "x-default": "/fr/",
+};
+
+// Locale Open Graph
+const ogLocale = {
+  fr: "fr_DZ",
+  ar: "ar_DZ",
+  en: "en_US",
+}[lang];
+
+// Traductions
+const t = useTranslations(lang);
+---
+
+<!doctype html>
+<html lang={lang} dir={direction}>
+  <head>
+    <meta
+      property="og:image"
+      content="https://www.bmcreativ.com/images/og-bmcreativ.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="BMCreativ – Solutions digitales et technologies créatives"
+    />
+
+    <meta
+      name="twitter:image"
+      content="https://www.bmcreativ.com/images/og-bmcreativ.jpg"
+    />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO principal -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- URL canonique -->
+    <link rel="canonical" href={canonicalURL.toString()} />
+
+    <!-- Versions linguistiques -->
+    {Object.entries(languages).map(([locale, path]) => (
+      <link
+        rel="alternate"
+        hreflang={locale}
+        href={new URL(path, siteUrl).toString()}
+      />
+    ))}
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BMCreativ" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL.toString()} />
+    <meta property="og:locale" content={ogLocale} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Couleur du navigateur -->
+    <meta name="theme-color" content="#080d1a" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+
+  <body>
+    <Header />
+    <slot />
+    <Footer t={t} />
+  </body>
+</html>

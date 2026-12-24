@@ -1,0 +1,103 @@
+/* =========================================
+   BMCreativ - Global Styles
+   Direction artistique : Tech Premium
+   ========================================= */
+
+/* 1. Variables globales */
+:root {
+    /* Couleurs principales */
+    --color-bg: #080d1a;
+    --color-bg-secondary: #0d1528;
+    --color-surface: #111d35;
+
+    /* Couleurs de texte */
+    --color-text: #f5f7ff;
+    --color-text-muted: #a6b0c5;
+
+    /* Couleurs d'accentuation */
+    --color-primary: #2878ff;
+    --color-primary-hover: #4a8fff;
+    --color-cyan: #20c5f5;
+
+    /* Bordures et effets */
+    --color-border: rgba(255, 255, 255, 0.1);
+    --shadow-primary: 0 10px 35px rgba(40, 120, 255, 0.2);
+
+    /* Typographie */
+    --font-main: Arial, Helvetica, sans-serif;
+
+    /* Dimensions */
+    --container-width: 1200px;
+    --header-height: 80px;
+}
+
+/* 2. Reset CSS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 3. Comportement global */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-height);
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-main);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* 4. Éléments communs */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+/* 5. Conteneur principal */
+.container {
+    width: min(100% - 40px, var(--container-width));
+    margin-inline: auto;
+}
+
+/* 6. Sélection du texte */
+::selection {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+/* 7. Accessibilité : réduire les animations si demandé */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

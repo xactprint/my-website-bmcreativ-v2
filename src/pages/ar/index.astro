@@ -1,0 +1,32 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+
+import Hero from "../../components/home/Hero.astro";
+import Stats from "../../components/home/Stats.astro";
+import Services from "../../components/home/Services.astro";
+import Solutions from "../../components/home/Solutions.astro";
+import Projects from "../../components/home/Projects.astro";
+import About from "../../components/home/About.astro";
+import Contact from "../../components/home/Contact.astro";
+
+import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<MainLayout
+  lang={lang}
+  title={`${t.meta.siteName} | الحلول الرقمية والتقنيات الإبداعية`}
+  description="ترافق BMCreativ المؤسسات في تحولها الرقمي من خلال تطوير الويب وتصميم واجهات المستخدم وحلول SaaS والتكوين المهني."
+>
+  <main>
+    <Hero t={t} />
+    <Stats t={t} />
+    <Services t={t} />
+    <Solutions t={t} />
+    <Projects t={t} />
+    <About t={t} />
+    <Contact t={t} />
+  </main>
+</MainLayout>

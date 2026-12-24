@@ -1,0 +1,165 @@
+{
+  "meta": {
+    "siteName": "BMCreativ",
+    "tagline": "Digital Solutions & Creative Technologies"
+  },
+  "navigation": {
+    "home": "Accueil",
+    "services": "Services",
+    "solutions": "Solutions",
+    "projects": "Réalisations",
+    "about": "À propos",
+    "contact": "Contact",
+    "label": "Navigation principale",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu"
+  },
+  "hero": {
+    "badge": "Digital Solutions & Creative Technologies",
+    "title": "Nous transformons vos idées en solutions digitales.",
+    "description": "Nous accompagnons les entreprises dans leur transformation digitale grâce à des solutions web, des logiciels innovants et des technologies créatives.",
+    "ctaServices": "Découvrir nos services",
+    "ctaContact": "Parlons de votre projet"
+  },
+  "stats": {
+    "experience": "Années d'expérience",
+    "clients": "Clients accompagnés",
+    "projects": "Projets réalisés",
+    "satisfaction": "Satisfaction client"
+  },
+  "services": {
+    "title": "Nos services",
+    "subtitle": "Des compétences complémentaires pour accompagner votre développement digital.",
+    "web": {
+      "title": "Développement Web & SaaS",
+      "description": "Conception et développement de sites web, applications métiers et plateformes SaaS."
+    },
+    "design": {
+      "title": "UI/UX & Web Design",
+      "description": "Création d'interfaces modernes, intuitives et adaptées aux besoins de vos utilisateurs."
+    },
+    "training": {
+      "title": "Formation professionnelle",
+      "description": "Formations pratiques en informatique, développement web, design et outils numériques."
+    },
+    "creative": {
+      "title": "Design & Création digitale",
+      "description": "Création graphique, identité visuelle et contenus digitaux pour valoriser votre marque."
+    }
+  },
+  "solutions": {
+    "title": "Nos solutions",
+    "subtitle": "Des outils numériques conçus pour simplifier et optimiser votre activité.",
+    "webApps": {
+      "title": "Applications Web & SaaS",
+      "description": "Des applications accessibles en ligne pour répondre à vos besoins professionnels."
+    },
+    "management": {
+      "title": "Logiciels de gestion",
+      "description": "Des solutions pour gérer vos ventes, vos stocks, vos clients et vos opérations."
+    },
+    "automation": {
+      "title": "Automatisation & IA",
+      "description": "Automatisation des tâches et intégration de solutions intelligentes pour gagner en efficacité."
+    }
+  },
+  "projects": {
+    "title": "Nos réalisations",
+    "subtitle": "Des idées transformées en solutions concrètes.",
+    "status": "Projet BMCreativ",
+    "dashboard": "Tableau de bord",
+    "orders": "Commandes",
+    "inventory": "Gestion du stock",
+    "learnMore": "En savoir plus sur",
+    "hissabi": {
+      "title": "Hissabi Free",
+      "description": "Une application de facturation simple et professionnelle destinée aux auto-entrepreneurs algériens.",
+      "category": "Application de gestion"
+    },
+    "bmConfirm": {
+      "title": "BM Confirm",
+      "description": "Une solution intelligente pour faciliter la confirmation et le suivi des commandes e-commerce.",
+      "category": "E-commerce & SaaS"
+    },
+    "bmStock": {
+      "title": "BM Stock Pharmacie",
+      "description": "Une solution de gestion des stocks pharmaceutiques pensée pour les besoins des pharmacies.",
+      "category": "Logiciel métier"
+    },
+    "cta": "Discutons de votre projet"
+  },
+  "about": {
+    "title": "À PROPOS DE BMCREATIV",
+    "subtitle": "La technologie au service de vos ambitions.",
+    "headline": "au service de vos projets digitaux.",
+    "description": "BMCreativ est une agence digitale qui associe expertise technologique, créativité et innovation pour accompagner les entreprises dans leur transformation numérique.",
+    "paragraph1": "Forte de plus de deux décennies d'expérience dans l'univers du numérique, notre approche repose sur la compréhension des besoins, la recherche de solutions pertinentes et la réalisation de projets concrets.",
+    "paragraph2": "Du développement logiciel au design digital, en passant par la formation professionnelle, BMCreativ met la technologie au service de la performance et de la croissance.",
+    "experience": "Plus de 20 ans d'expérience",
+    "experienceLabel": "Années d'expérience",
+    "experienceDescription": "Dans l'univers du numérique",
+    "expertise": "Nos domaines d'expertise",
+    "expertiseWeb": "Développement web et solutions digitales",
+    "expertiseDesign": "Design graphique et expérience utilisateur",
+    "expertiseTraining": "Formation et accompagnement professionnel",
+    "expertiseItems": {
+      "technology": {
+        "title": "Expertise technologique",
+        "description": "Conception et développement de solutions web, applications métier et plateformes digitales."
+      },
+      "design": {
+        "title": "Créativité & Design",
+        "description": "Création d'interfaces modernes, expériences utilisateur et identités visuelles."
+      },
+      "training": {
+        "title": "Transmission du savoir",
+        "description": "Formation professionnelle et accompagnement dans l'acquisition des compétences numériques."
+      }
+    }
+  },
+  "contact": {
+    "title": "Parlons de votre projet",
+    "subtitle": "Vous avez une idée, un projet ou un besoin particulier ? Échangeons ensemble pour trouver la meilleure solution.",
+    "eyebrow": "CONTACTEZ-NOUS",
+    "headingLine": "Parlons de votre prochain",
+    "headingHighlight": "projet digital.",
+    "infoTitle": "Restons en contact",
+    "infoDescription": "Notre équipe est à votre écoute pour étudier vos besoins et vous accompagner dans vos projets.",
+    "name": "Votre nom",
+    "nameLabel": "Nom complet",
+    "email": "Votre adresse e-mail",
+    "emailLabel": "E-mail",
+    "emailFieldLabel": "Adresse e-mail",
+    "subject": "Sujet de votre demande",
+    "subjectLabel": "Sujet",
+    "subjectPlaceholder": "Choisissez un sujet",
+    "subjectWeb": "Développement Web & SaaS",
+    "subjectDesign": "UI/UX & Web Design",
+    "subjectTraining": "Formation professionnelle",
+    "subjectCreative": "Design & Création digitale",
+    "subjectOther": "Autre demande",
+    "message": "Décrivez votre projet ou votre besoin...",
+    "messageLabel": "Votre message",
+    "submit": "Envoyer le message",
+    "whatsappLabel": "WhatsApp",
+    "whatsappAction": "Discuter avec BMCreativ",
+    "locationLabel": "Localisation",
+    "locationValue": "Algérie",
+    "note": "Transformons ensemble vos idées en solutions concrètes.",
+    "formTitle": "Envoyez-nous un message",
+    "formNote": "L'envoi ouvrira votre logiciel de messagerie.",
+    "bodyName": "Nom",
+    "bodyEmail": "E-mail",
+    "bodySubject": "Sujet",
+    "bodyMessage": "Message",
+    "success": "Votre application de messagerie va s'ouvrir pour envoyer votre demande."
+  },
+  "footer": {
+    "description": "Digital Solutions & Creative Technologies.",
+    "navigation": "Navigation",
+    "services": "Nos services",
+    "contact": "Contact",
+    "copyright": "Tous droits réservés.",
+    "madeWith": "Conçu avec passion par "
+  }
+}
