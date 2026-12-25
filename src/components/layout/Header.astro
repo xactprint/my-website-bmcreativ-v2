@@ -22,11 +22,21 @@ const links = [
 ];
 ---
 
+<div class="topbar">
+  <div class="container topbar__inner mono">
+    <span>{ui.topbar.left}</span>
+    <span>{ui.topbar.right}</span>
+  </div>
+</div>
+
 <header class="header" id="top">
   <div class="container header__inner">
     <a href={`/${lang}/`} class="brand" aria-label={`BMCreativ — ${t.navigation.home}`}>
-      <Seal class="brand__seal" />
-      <span class="brand__name"><strong>BM</strong> <span>Creativ</span></span>
+      <Seal class="stamp" />
+      <span class="brand__text">
+        <span class="brand__name"><b>BM</b>CREATIV</span>
+        <span class="brand__sub">{ui.topbar.left}</span>
+      </span>
     </a>
 
     <nav class="nav" id="main-navigation" aria-label={t.navigation.label}>
@@ -60,12 +70,7 @@ const links = [
         >EN</a>
       </div>
 
-      <a
-        class="btn btn--solid header__cta"
-        href="https://wa.me/213661547273"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
+      <a class="btn btn--primary header__cta" href="#contact">
         {ui.header.cta}
       </a>
 

@@ -4,8 +4,8 @@ interface Props {
   tone?: "ink" | "light";
 }
 
-const { class: className = "brand__seal", tone = "ink" } = Astro.props;
-const color = tone === "light" ? "#fffdf9" : "#0c1423";
+const { class: className = "stamp", tone = "ink" } = Astro.props;
+const color = tone === "light" ? "#faf9f5" : "#121c36";
 ---
 
 <svg
@@ -15,17 +15,18 @@ const color = tone === "light" ? "#fffdf9" : "#0c1423";
   xmlns="http://www.w3.org/2000/svg"
   aria-hidden="true"
 >
-  <rect x="2.5" y="2.5" width="59" height="59" stroke={color} stroke-opacity="0.45" />
-  <rect x="7.5" y="7.5" width="49" height="49" stroke="#b9924a" />
-  <path d="M32 2.5V7.5M32 56.5V61.5M2.5 32H7.5M56.5 32H61.5" stroke="#b9924a" />
+  <rect x="2" y="2" width="60" height="60" stroke={color} stroke-width="1.2" />
+  <rect x="7" y="7" width="50" height="50" stroke="#a38347" stroke-width="0.8" />
+  <path d="M32 2V7M32 57V62M2 32H7M57 32H62" stroke="#a38347" stroke-width="1" />
+  <path d="M13 13h5M13 13v5M51 13h-5M51 13v5M13 51h5M13 51v-5M51 51h-5M51 51v-5" stroke="#a38347" stroke-width="0.8" />
   <text
     x="32"
-    y="42"
+    y="40"
     text-anchor="middle"
-    font-family="Cormorant Garamond, Georgia, serif"
-    font-size="30"
-    font-weight="600"
-    letter-spacing="-1"
+    font-family="Inter Tight, Inter, Arial, sans-serif"
+    font-size="24"
+    font-weight="700"
+    letter-spacing="-1.4"
     fill={color}
   >BM</text>
 </svg>

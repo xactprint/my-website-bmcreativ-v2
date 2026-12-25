@@ -11,7 +11,22 @@ const lang = getLangFromUrl(Astro.url);
 const ui = getUI(lang);
 const wa = (m: string) => `https://wa.me/213661547273?text=${encodeURIComponent(m)}`;
 
-const academies = ["CETIC", "Ibn Rochd", "Geni-Soft", "Kampus 22", "ClicAcademy"];
+const logos = [
+  { file: "3ds.jpg", name: "3DS" },
+  { file: "AADL_logo.png", name: "AADL" },
+  { file: "al_telecom.jpg", name: "Algérie Télécom" },
+  { file: "apn.webp", name: "APN" },
+  { file: "ats.png", name: "ATS" },
+  { file: "cetic-logo.png", name: "CETIC" },
+  { file: "cgmp_logo.jpg", name: "CGMP" },
+  { file: "clicAcademey.jpg", name: "ClicAcademy" },
+  { file: "geni-soft.gif", name: "Geni-Soft" },
+  { file: "ibnrochd.jpg", name: "Ibn Rochd" },
+  { file: "kampus22.jpg", name: "Kampus 22" },
+  { file: "langfr-500px-AlgeriePoste.svg.png", name: "Algérie Poste" },
+  { file: "meteo_alg.png", name: "Météo Algérie" },
+];
+
 const message = {
   fr: "Bonjour, je souhaite recevoir le programme de formation.",
   ar: "مرحبا، أرغب في الحصول على برنامج التكوين.",
@@ -21,24 +36,45 @@ const message = {
 
 <section class="section section--paper" id="academies">
   <div class="container">
-    <div class="section__head">
-      <span class="eyebrow" dir="ltr">{ui.academies.index} / {ui.academies.eyebrow}</span>
+    <div class="dossier-head">
+      <div class="dossier-head__code">
+        <span class="eyebrow" dir="ltr">{ui.academies.index} / {ui.academies.eyebrow}</span>
+        <div class="dossier-head__ruler" aria-hidden="true"></div>
+      </div>
       <div>
-        <h2 class="section__title">{ui.academies.title}</h2>
-        <p class="lead section__subtitle">{ui.academies.subtitle}</p>
+        <h2 class="dossier-head__title">{ui.academies.title}</h2>
+        <p class="lead dossier-head__subtitle">{ui.academies.subtitle}</p>
       </div>
     </div>
 
     <p class="eyebrow partners__caption">{ui.academies.caption}</p>
-    <ul class="partners__list" dir="ltr">
-      {academies.map((academy) => <li>{academy}</li>)}
-    </ul>
+  </div>
 
-    <div class="partners__action">
-      <a class="btn btn--solid" href={wa(message)}>
-        {ui.academies.cta}
-        <span class="btn__arrow" aria-hidden="true">→</span>
-      </a>
+  <div class="marquee" dir="ltr" aria-label={ui.academies.caption}>
+    <div class="marquee__track">
+      {[false, true].map((duplicate) => (
+        <div class="marquee__group" aria-hidden={duplicate ? "true" : undefined}>
+          {logos.map((logo, i) => (
+            <div class="marquee__item">
+              <span class="marquee__index">{String(i + 1).padStart(2, "0")}</span>
+              <img
+                class="marquee__logo"
+                src={`/images/logos/${logo.file}`}
+                alt={duplicate ? "" : logo.name}
+                loading="lazy"
+              />
+              <span class="marquee__name">{logo.name}</span>
+            </div>
+          ))}
+        </div>
+      ))}
     </div>
+  </div>
+
+  <div class="container partners__action">
+    <a class="btn btn--primary" href={wa(message)}>
+      {ui.academies.cta}
+      <span class="btn__arrow" aria-hidden="true">→</span>
+    </a>
   </div>
 </section>

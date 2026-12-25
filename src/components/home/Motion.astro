@@ -14,32 +14,39 @@ const reel = existsSync("public/videos/showreel.mp4");
 
 <section class="section section--dark" id="motion">
   <div class="container">
-    <div class="section__head">
-      <span class="eyebrow" dir="ltr">{ui.motion.index} / {ui.motion.eyebrow}</span>
+    <div class="dossier-head">
+      <div class="dossier-head__code">
+        <span class="eyebrow" dir="ltr">{ui.motion.index} / {ui.motion.eyebrow}</span>
+        <div class="dossier-head__ruler" aria-hidden="true"></div>
+      </div>
       <div>
-        <h2 class="section__title">{ui.motion.title}</h2>
-        <p class="lead section__subtitle">{ui.motion.subtitle}</p>
+        <h2 class="dossier-head__title">{ui.motion.title}</h2>
+        <p class="lead dossier-head__subtitle">{ui.motion.subtitle}</p>
       </div>
     </div>
 
-    <div class="atelier__grid">
+    <div class="calibration">
       <div>
         <span class="eyebrow">{t.meta.tagline}</span>
-        {reel && <video class="atelier__reel" src="/videos/showreel.mp4" controls preload="metadata" />}
-        <div class="atelier__actions">
-          <a class="btn btn--gold" href="#contact">{ui.motion.cta}</a>
+        {reel && <video class="calibration__reel" src="/videos/showreel.mp4" controls preload="metadata" />}
+        <div class="calibration__actions">
+          <a class="btn btn--brass" href="#contact">{ui.motion.cta}</a>
         </div>
       </div>
 
-      <div class="atelier__panel" dir="ltr">
-        <div class="atelier__stage">
+      <div class="bench" dir="ltr">
+        <div class="bench__head mono">
+          <span>BM / CALIBRATION</span>
+          <span>CUBIC-BEZIER</span>
+        </div>
+        <div class="bench__stage">
           <svg class="curve-svg" viewBox="0 0 300 300" aria-label={ui.motion.hint}>
             <path class="curve__arm" />
             <path class="curve__line" />
             <circle class="curve__end" cx="30" cy="270" r="4" />
             <circle class="curve__end" cx="270" cy="30" r="4" />
-            <circle class="curve__handle" tabindex="0" r="10" aria-label="P1" />
-            <circle class="curve__handle" tabindex="0" r="10" aria-label="P2" />
+            <circle class="curve__handle" tabindex="0" r="9" aria-label="P1" />
+            <circle class="curve__handle" tabindex="0" r="9" aria-label="P2" />
           </svg>
         </div>
         <div class="curve__track"><span class="curve__ball">BM</span></div>
@@ -47,14 +54,14 @@ const reel = existsSync("public/videos/showreel.mp4");
           <code></code>
           <button type="button">{ui.motion.play}</button>
         </div>
-        <p class="atelier__caption">{ui.motion.hint}</p>
+        <p class="bench__caption">{ui.motion.hint}</p>
       </div>
     </div>
   </div>
 </section>
 
 <script>
-  const root = document.querySelector<HTMLElement>(".atelier__panel")!;
+  const root = document.querySelector<HTMLElement>(".bench")!;
   const svg = root.querySelector("svg")!;
   const handles = [...svg.querySelectorAll<SVGCircleElement>(".curve__handle")];
   const track = root.querySelector<HTMLElement>(".curve__track")!;

@@ -33,15 +33,18 @@ const solutions = [
 
 <section class="section section--dark" id="solutions">
   <div class="container">
-    <div class="section__head">
-      <span class="eyebrow" dir="ltr">{ui.solutions.index} / {ui.solutions.eyebrow}</span>
+    <div class="dossier-head">
+      <div class="dossier-head__code">
+        <span class="eyebrow" dir="ltr">{ui.solutions.index} / {ui.solutions.eyebrow}</span>
+        <div class="dossier-head__ruler" aria-hidden="true"></div>
+      </div>
       <div>
-        <h2 class="section__title">{ui.solutions.title}</h2>
-        <p class="lead section__subtitle">{ui.solutions.subtitle}</p>
+        <h2 class="dossier-head__title">{ui.solutions.title}</h2>
+        <p class="lead dossier-head__subtitle">{ui.solutions.subtitle}</p>
       </div>
     </div>
 
-    <div class="systems__grid">
+    <div class="systems">
       {solutions.map((solution) => (
         <article class="system">
           <span class="system__number" dir="ltr">{solution.number}</span>

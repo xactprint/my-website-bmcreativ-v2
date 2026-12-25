@@ -10,40 +10,27 @@ const { t } = Astro.props;
 const ui = getUI(getLangFromUrl(Astro.url));
 
 const services = [
-  {
-    number: "01",
-    title: t.services.web.title,
-    description: t.services.web.description,
-  },
-  {
-    number: "02",
-    title: t.services.design.title,
-    description: t.services.design.description,
-  },
-  {
-    number: "03",
-    title: t.services.training.title,
-    description: t.services.training.description,
-  },
-  {
-    number: "04",
-    title: t.services.creative.title,
-    description: t.services.creative.description,
-  },
+  { number: "01", title: t.services.web.title, description: t.services.web.description },
+  { number: "02", title: t.services.design.title, description: t.services.design.description },
+  { number: "03", title: t.services.training.title, description: t.services.training.description },
+  { number: "04", title: t.services.creative.title, description: t.services.creative.description },
 ];
 ---
 
 <section class="section" id="services">
   <div class="container">
-    <div class="section__head">
-      <span class="eyebrow" dir="ltr">{ui.services.index} / {ui.services.eyebrow}</span>
+    <div class="dossier-head">
+      <div class="dossier-head__code">
+        <span class="eyebrow" dir="ltr">{ui.services.index} / {ui.services.eyebrow}</span>
+        <div class="dossier-head__ruler" aria-hidden="true"></div>
+      </div>
       <div>
-        <h2 class="section__title">{ui.services.title}</h2>
-        <p class="lead section__subtitle">{ui.services.subtitle}</p>
+        <h2 class="dossier-head__title">{ui.services.title}</h2>
+        <p class="lead dossier-head__subtitle">{ui.services.subtitle}</p>
       </div>
     </div>
 
-    <div class="craft__list">
+    <div class="craft">
       {services.map((service) => (
         <a href="#contact" class="craft__row">
           <span class="craft__number" dir="ltr">{service.number}</span>

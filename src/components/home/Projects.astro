@@ -43,63 +43,68 @@ const projects = [
 
 <section class="section" id="projects">
   <div class="container">
-    <div class="section__head">
-      <span class="eyebrow" dir="ltr">{ui.projects.index} / {ui.projects.eyebrow}</span>
+    <div class="dossier-head">
+      <div class="dossier-head__code">
+        <span class="eyebrow" dir="ltr">{ui.projects.index} / {ui.projects.eyebrow}</span>
+        <div class="dossier-head__ruler" aria-hidden="true"></div>
+      </div>
       <div>
-        <h2 class="section__title">{ui.projects.title}</h2>
-        <p class="lead section__subtitle">{ui.projects.subtitle}</p>
+        <h2 class="dossier-head__title">{ui.projects.title}</h2>
+        <p class="lead dossier-head__subtitle">{ui.projects.subtitle}</p>
       </div>
     </div>
 
     <div class="works">
       {projects.map((project) => (
         <article class="work">
-          <div class="work__plate" dir="ltr">
-            {existsSync(`public/images/projects/${project.visual}.png`) ? (
-              <img class="shot" src={`/images/projects/${project.visual}.png`} alt={project.title} />
-            ) : (
-              <div class="mockup">
-                <div class="mockup__top">
-                  <i></i><i></i><i></i>
-                  <small>{project.title}</small>
+          <div class="work__frame draft--blue" dir="ltr">
+            <span class="work__frame__tag mono">{ui.projects.edition} {project.number}</span>
+            <div class="work__sheet">
+              {existsSync(`public/images/projects/${project.visual}.png`) ? (
+                <img src={`/images/projects/${project.visual}.png`} alt={project.title} />
+              ) : (
+                <div class="mockup">
+                  <div class="mockup__top">
+                    <i></i><i></i><i></i>
+                    <small>{project.title}</small>
+                  </div>
+                  <div class="mockup__content">
+                    <div class="mockup__title">{project.mockupTitle}</div>
+                    {project.visual === "invoice" && (
+                      <>
+                        <div class="mockup__stats"><span></span><span></span><span></span></div>
+                        <div class="mockup__line"></div>
+                        <div class="mockup__line short"></div>
+                        <div class="mockup__document"><div></div><div></div><div></div></div>
+                      </>
+                    )}
+                    {project.visual === "commerce" && (
+                      <>
+                        <div class="mockup__order"><i></i><span></span><b></b></div>
+                        <div class="mockup__order"><i></i><span></span><b></b></div>
+                        <div class="mockup__order"><i></i><span></span><b></b></div>
+                        <div class="mockup__order"><i></i><span></span><b></b></div>
+                      </>
+                    )}
+                    {project.visual === "pharmacy" && (
+                      <>
+                        <div class="mockup__products">
+                          <span></span><span></span><span></span>
+                          <span></span><span></span><span></span>
+                        </div>
+                        <div class="mockup__line"></div>
+                        <div class="mockup__line short"></div>
+                      </>
+                    )}
+                  </div>
                 </div>
-                <div class="mockup__content">
-                  <div class="mockup__title">{project.mockupTitle}</div>
-                  {project.visual === "invoice" && (
-                    <>
-                      <div class="mockup__stats"><span></span><span></span><span></span></div>
-                      <div class="mockup__line"></div>
-                      <div class="mockup__line short"></div>
-                      <div class="mockup__document"><div></div><div></div><div></div></div>
-                    </>
-                  )}
-                  {project.visual === "commerce" && (
-                    <>
-                      <div class="mockup__order"><i></i><span></span><b></b></div>
-                      <div class="mockup__order"><i></i><span></span><b></b></div>
-                      <div class="mockup__order"><i></i><span></span><b></b></div>
-                      <div class="mockup__order"><i></i><span></span><b></b></div>
-                    </>
-                  )}
-                  {project.visual === "pharmacy" && (
-                    <>
-                      <div class="mockup__products">
-                        <span></span><span></span><span></span>
-                        <span></span><span></span><span></span>
-                      </div>
-                      <div class="mockup__line"></div>
-                      <div class="mockup__line short"></div>
-                    </>
-                  )}
-                </div>
-              </div>
-            )}
+              )}
+            </div>
           </div>
 
           <div class="work__body">
             <div class="work__meta">
-              <span class="number" dir="ltr">{project.number}</span>
-              <span class="mono">{ui.projects.edition} · {project.category}</span>
+              <span class="mono">{ui.projects.edition} {project.number} · {project.category}</span>
             </div>
             <h3 class="work__title">{project.title}</h3>
             <p class="work__desc">{project.description}</p>

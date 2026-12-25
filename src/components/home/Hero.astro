@@ -14,7 +14,7 @@ const ui = getUI(lang);
 const shot = existsSync("public/images/projects/invoice.png");
 ---
 
-<section class="hero">
+<section class="hero draft">
   <div class="container">
     <div class="hero__grid">
       <div class="hero__content">
@@ -25,23 +25,24 @@ const shot = existsSync("public/images/projects/invoice.png");
         </h1>
         <p class="lead hero__desc">{t.hero.description}</p>
         <div class="hero__actions">
-          <a class="btn btn--gold" href="#contact">
+          <a class="btn btn--primary" href="#contact">
             {ui.hero.ctaPrimary}
             <span class="btn__arrow" aria-hidden="true">→</span>
           </a>
-          <a class="btn btn--ghost" href="#projects">
+          <a class="btn btn--outline" href="#projects">
             {ui.hero.ctaSecondary}
           </a>
         </div>
+        <p class="mono hero__spec" dir="ltr">{ui.hero.spec}</p>
       </div>
 
       <div class="hero__plate">
-        <figure class="plate" dir="ltr">
-          <div class="plate__inner">
-            <div class="plate__top">
-              <Seal class="plate__seal" tone="light" />
-              <span class="mono">{ui.hero.plateLabel}</span>
-            </div>
+        <figure class="plate draft--blue" dir="ltr">
+          <div class="plate__head">
+            <Seal class="plate__seal" tone="light" />
+            <span class="mono">{ui.hero.plateLabel}</span>
+          </div>
+          <div class="plate__sheet">
             <div class="plate__visual">
               {
                 shot ? (
@@ -63,21 +64,31 @@ const shot = existsSync("public/images/projects/invoice.png");
                 )
               }
             </div>
-            <figcaption class="plate__caption">
-              <strong>{ui.hero.plateCaption}</strong>
-              <span class="mono">BMCreativ</span>
-            </figcaption>
-            <p class="plate__note">{ui.hero.plateNote}</p>
+            <div class="plate__block">
+              <div>
+                <small>Projet</small>
+                <strong>{ui.hero.plateCaption}</strong>
+              </div>
+              <div>
+                <small>Échelle</small>
+                <span>1:1</span>
+              </div>
+              <div>
+                <small>Réf.</small>
+                <span>BM-01</span>
+              </div>
+            </div>
           </div>
+          <figcaption class="plate__note">{ui.hero.plateNote}</figcaption>
         </figure>
       </div>
     </div>
 
-    <div class="hero__metrics">
+    <div class="fiche">
       {ui.hero.metrics.map((metric) => (
-        <div class="metric">
-          <span class="metric__value">{metric.value}</span>
-          <span class="metric__label">{metric.label}</span>
+        <div class="fiche__item">
+          <span class="fiche__value">{metric.value}</span>
+          <span class="fiche__label">{metric.label}</span>
         </div>
       ))}
     </div>

@@ -18,26 +18,29 @@ const expertise = [
 
 <section class="section" id="about">
   <div class="container">
-    <div class="section__head">
-      <span class="eyebrow" dir="ltr">{ui.about.index} / {ui.about.eyebrow}</span>
+    <div class="dossier-head">
+      <div class="dossier-head__code">
+        <span class="eyebrow" dir="ltr">{ui.about.index} / {ui.about.eyebrow}</span>
+        <div class="dossier-head__ruler" aria-hidden="true"></div>
+      </div>
       <div>
-        <h2 class="section__title">{ui.about.title}</h2>
+        <h2 class="dossier-head__title">{ui.about.title}</h2>
       </div>
     </div>
 
-    <div class="maison__grid">
+    <div class="bureau">
       <div>
-        <p class="maison__text">{t.about.description}</p>
-        <p class="maison__text">{t.about.paragraph1}</p>
-        <p class="maison__text">{t.about.paragraph2}</p>
-        <a href="#contact" class="text-link maison__cta">
+        <p class="bureau__text">{t.about.description}</p>
+        <p class="bureau__text">{t.about.paragraph1}</p>
+        <p class="bureau__text">{t.about.paragraph2}</p>
+        <a href="#contact" class="text-link bureau__cta">
           {ui.about.cta}
           <span aria-hidden="true">→</span>
         </a>
       </div>
 
       <div>
-        <div class="maison__figure">
+        <div class="bureau__figure">
           <strong>20+</strong>
           <small>{ui.about.experienceCaption}</small>
         </div>

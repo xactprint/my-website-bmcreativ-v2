@@ -13,7 +13,7 @@ const email = "contact@bmcreativ.com";
 const whatsapp = "213661547273";
 ---
 
-<section class="section section--dark" id="contact">
+<section class="section section--dark draft--blue" id="contact">
   <div class="container">
     <div class="contact__head">
       <div>
@@ -60,7 +60,7 @@ const whatsapp = "213661547273";
           </span>
         </div>
 
-        <p class="contact__note"><span aria-hidden="true">✦</span>{t.contact.note}</p>
+        <p class="contact__note"><span aria-hidden="true">+</span>{t.contact.note}</p>
       </div>
 
       <div class="contact__form-wrap">
@@ -101,7 +101,7 @@ const whatsapp = "213661547273";
             <textarea id="message" name="message" rows="4" placeholder={t.contact.message} required></textarea>
           </div>
 
-          <button type="submit" class="btn btn--gold contact__submit">
+          <button type="submit" class="btn btn--primary contact__submit">
             {ui.contact.cta}
             <span class="btn__arrow" aria-hidden="true">→</span>
           </button>
