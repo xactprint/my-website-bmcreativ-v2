@@ -12,7 +12,8 @@
     "contact": "Contact",
     "label": "Navigation principale",
     "openMenu": "Ouvrir le menu",
-    "closeMenu": "Fermer le menu"
+    "closeMenu": "Fermer le menu",
+    "legal": "Mentions légales"
   },
   "hero": {
     "badge": "Digital Solutions & Creative Technologies",
@@ -92,9 +93,9 @@
     "title": "À PROPOS DE BMCREATIV",
     "subtitle": "La technologie au service de vos ambitions.",
     "headline": "au service de vos projets digitaux.",
-    "description": "BMCreativ est une agence digitale qui associe expertise technologique, créativité et innovation pour accompagner les entreprises dans leur transformation numérique.",
-    "paragraph1": "Forte de plus de deux décennies d'expérience dans l'univers du numérique, notre approche repose sur la compréhension des besoins, la recherche de solutions pertinentes et la réalisation de projets concrets.",
-    "paragraph2": "Du développement logiciel au design digital, en passant par la formation professionnelle, BMCreativ met la technologie au service de la performance et de la croissance.",
+    "description": "BMCreativ est un studio digital indépendant fondé par Bennamane Mourad, développeur Full Stack, consultant digital et formateur professionnel. Il accompagne les entreprises dans leur transformation numérique à travers le développement de solutions web, logiciels métiers, design digital et formation.",
+    "paragraph1": "",
+    "paragraph2": "",
     "experience": "Plus de 20 ans d'expérience",
     "experienceLabel": "Années d'expérience",
     "experienceDescription": "Dans l'univers du numérique",
@@ -160,6 +161,40 @@
     "services": "Nos services",
     "contact": "Contact",
     "copyright": "Tous droits réservés.",
-    "madeWith": "Conçu avec passion par "
+    "madeWith": "Conçu avec passion par ",
+    "legal": "Mentions légales"
+  },
+  "legal": {
+    "title": "Mentions légales",
+    "subtitle": "Informations légales concernant BMCreativ.",
+    "eyebrow": "INFORMATIONS LÉGALES",
+    "intro": "Conformément aux bonnes pratiques de transparence, la présente page précise l'identité de l'éditeur du site et le cadre juridique de l'activité.",
+    "publisherTitle": "Éditeur du site",
+    "publisherNameLabel": "Nom / Responsable",
+    "publisherName": "Bennamane Mourad",
+    "brandLabel": "Nom commercial",
+    "brand": "BMCreativ",
+    "statusLabel": "Statut juridique",
+    "status": "Auto-entrepreneur (activité indépendante)",
+    "activityLabel": "Activité",
+    "activity": "Studio digital : développement web et logiciel, design digital, conseil et formation professionnelle.",
+    "contactTitle": "Contact",
+    "emailLabel": "E-mail",
+    "email": "contact@bmcreativ.com",
+    "websiteLabel": "Site web",
+    "website": "https://www.bmcreativ.com",
+    "locationLabel": "Pays",
+    "location": "Algérie",
+    "hostingTitle": "Hébergement",
+    "hostingText": "Le site est hébergé par un prestataire d'hébergement web. Les informations techniques d'hébergement peuvent être communiquées sur demande.",
+    "ipTitle": "Propriété intellectuelle",
+    "ipText": "L'ensemble des contenus présents sur ce site (textes, visuels, éléments graphiques, logo et structure) est protégé. Toute reproduction ou utilisation sans autorisation préalable est interdite.",
+    "responsibilityTitle": "Responsabilité",
+    "responsibilityText": "BMCreativ s'efforce de fournir des informations exactes et à jour. Toutefois, la responsabilité de l'éditeur ne saurait être engagée en cas d'erreur, d'omission ou d'indisponibilité temporaire du site."
+  },
+  "references": {
+    "eyebrow": "ILS NOUS ONT FAIT CONFIANCE",
+    "title": "Mes références",
+    "subtitle": "Entreprises, institutions et organismes qui nous ont accordé leur confiance."
   }
 }

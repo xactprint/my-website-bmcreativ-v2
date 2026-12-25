@@ -1,4 +1,4 @@
----
+﻿---
 import fr from "../../i18n/fr.json";
 
 interface Props {
@@ -8,62 +8,45 @@ interface Props {
 const { t } = Astro.props;
 
 const solutions = [
-  {
-    number: "01",
-    icon: "⌘",
-    title: t.solutions.webApps.title,
-    description: t.solutions.webApps.description,
-    tags: ["Web Apps", "SaaS", "PWA"],
-    color: "blue",
-  },
-  {
-    number: "02",
-    icon: "▦",
-    title: t.solutions.management.title,
-    description: t.solutions.management.description,
-    tags: ["ERP", "Stock", "Facturation"],
-    color: "cyan",
-  },
-  {
-    number: "03",
-    icon: "✳",
-    title: t.solutions.automation.title,
-    description: t.solutions.automation.description,
-    tags: ["IA", "Workflows", "Automatisation"],
-    color: "purple",
-  },
+  { number: "01", icon: "apps", title: t.solutions.webApps.title, description: t.solutions.webApps.description, tags: ["Web Apps", "SaaS", "PWA"] },
+  { number: "02", icon: "dashboard", title: t.solutions.management.title, description: t.solutions.management.description, tags: ["ERP", "Stock", "Facturation"] },
+  { number: "03", icon: "automation", title: t.solutions.automation.title, description: t.solutions.automation.description, tags: ["IA", "Workflows", "Automatisation"] },
 ];
 ---
 
-<section class="solutions section" id="solutions">
+<section class="solutions section-block" id="solutions">
   <div class="container">
-    <div class="section-heading">
-      <span class="section-heading__badge">{t.solutions.title}</span>
-
-      <h2>{t.solutions.subtitle}</h2>
+    <div class="solutions__head reveal">
+      <div>
+        <p class="section-kicker">{t.solutions.title}</p>
+        <h2 class="section-title">{t.solutions.subtitle}</h2>
+      </div>
+      <a href="#contact" class="solutions__head-link">
+        {t.projects.cta}
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
     </div>
 
     <div class="solutions__grid">
-      {solutions.map((solution) => (
-        <article class={`solution-card solution-card--${solution.color}`}>
+      {solutions.map((item, i) => (
+        <article class={`solution-card reveal stagger-${i + 1}`}>
+          <div class="solution-card__glow" aria-hidden="true"></div>
           <div class="solution-card__top">
-            <span class="solution-card__icon">{solution.icon}</span>
-            <span class="solution-card__number">{solution.number}</span>
+            <span class="solution-card__icon" aria-hidden="true">
+              {item.icon === "apps" && <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.6"/></svg>}
+              {item.icon === "dashboard" && <svg viewBox="0 0 24 24" fill="none"><path d="M4 19h16M7 16V9m5 7V5m5 11v-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>}
+              {item.icon === "automation" && <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v3m0 12v3M4.2 7.2l2.1 2.1m11.4 5.4 2.1 2.1M3 12h3m12 0h3M4.2 16.8l2.1-2.1m11.4-5.4 2.1-2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.6"/></svg>}
+            </span>
+            <span class="solution-card__num">{item.number}</span>
           </div>
-
-          <h3>{solution.title}</h3>
-
-          <p>{solution.description}</p>
-
+          <h3 class="solution-card__title">{item.title}</h3>
+          <p class="solution-card__desc">{item.description}</p>
           <div class="solution-card__tags">
-            {solution.tags.map((tag) => (
-              <span>{tag}</span>
-            ))}
+            {item.tags.map((tag) => <span class="tag">{tag}</span>)}
           </div>
-
-          <a href="#contact" class="solution-card__link">
-            {t.projects.cta}
-            <span aria-hidden="true">→</span>
+          <a class="solution-card__link" href="#contact">
+            <span>{t.projects.cta}</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
         </article>
       ))}
@@ -72,183 +55,66 @@ const solutions = [
 </section>
 
 <style>
-  .solutions {
-    padding: 100px 0;
+  .section-block { padding: 96px 0; }
+  .solutions { position: relative; }
+  .solutions__head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 42px;
+    flex-wrap: wrap;
   }
-
-  .section-heading {
-    max-width: 700px;
-    margin: 0 auto 55px;
-    text-align: center;
+  .solutions__head-link {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: #cfe0f8; font-size: 14px; font-weight: 700;
+    padding: 10px 0; transition: color 0.2s ease, gap 0.2s ease;
   }
-
-  .section-heading__badge {
-    display: inline-block;
-    margin-bottom: 18px;
-    padding: 7px 14px;
-    border: 1px solid rgba(40, 120, 255, 0.35);
-    border-radius: 30px;
-    background: rgba(40, 120, 255, 0.08);
-    color: var(--color-cyan);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 2px;
-  }
-
-  .section-heading h2 {
-    margin-bottom: 18px;
-    color: var(--color-text);
-    font-size: clamp(28px, 4vw, 42px);
-    line-height: 1.25;
-  }
-
-  .section-heading h2 span {
-    display: block;
-    color: var(--color-primary);
-  }
-
-  .section-heading p {
-    color: var(--color-text-muted);
-    font-size: 14px;
-  }
-
-  .solutions__grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-  }
-
+  .solutions__head-link:hover { color: #35d0f2; gap: 14px; }
+  .solutions__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
   .solution-card {
     position: relative;
-    display: flex;
-    flex-direction: column;
-    min-height: 340px;
     padding: 30px;
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(17, 26, 46, 0.9), rgba(13, 20, 38, 0.95));
+    border: 1px solid rgba(255,255,255,0.09);
+    min-height: 340px;
+    display: flex; flex-direction: column;
     overflow: hidden;
-    border: 1px solid var(--color-border);
-    border-radius: 16px;
-    background: var(--color-bg-secondary);
-    transition:
-      transform 0.3s ease,
-      border-color 0.3s ease;
+    transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
   }
-
   .solution-card:hover {
-    transform: translateY(-7px);
+    transform: translateY(-6px);
+    border-color: rgba(53, 208, 242, 0.3);
+    box-shadow: 0 22px 50px rgba(0,0,0,0.25);
   }
-
-  .solution-card--blue:hover {
-    border-color: var(--color-primary);
+  .solution-card__glow {
+    position: absolute; width: 220px; height: 220px; right: -60px; top: -60px;
+    background: radial-gradient(circle, rgba(47,125,246,0.22), transparent 68%);
+    pointer-events: none;
   }
-
-  .solution-card--cyan:hover {
-    border-color: var(--color-cyan);
-  }
-
-  .solution-card--purple:hover {
-    border-color: #a78bfa;
-  }
-
-  .solution-card__top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 30px;
-  }
-
+  .solution-card__top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 28px; }
   .solution-card__icon {
-    display: grid;
-    width: 48px;
-    height: 48px;
-    place-items: center;
-    border-radius: 12px;
-    background: rgba(40, 120, 255, 0.13);
-    color: var(--color-cyan);
-    font-size: 25px;
+    width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center;
+    color: #63ceff; background: rgba(47,125,246,0.12); border: 1px solid rgba(53,208,242,0.16);
   }
-
-  .solution-card--cyan .solution-card__icon {
-    background: rgba(32, 197, 245, 0.12);
+  .solution-card__icon svg { width: 24px; height: 24px; }
+  .solution-card__num { font-size: 28px; font-weight: 800; color: rgba(255,255,255,0.12); line-height: 1; }
+  .solution-card__title { margin: 0 0 12px; font-size: 22px; line-height: 1.3; letter-spacing: -0.02em; color: #f5f8ff; font-weight: 750; }
+  .solution-card__desc { margin: 0 0 22px; color: #a7b5ca; font-size: 14px; line-height: 1.85; }
+  .solution-card__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .tag {
+    padding: 6px 10px; border-radius: 6px; font-size: 11px; font-weight: 600;
+    color: #b7c8de; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
   }
-
-  .solution-card--purple .solution-card__icon {
-    background: rgba(167, 139, 250, 0.12);
-    color: #a78bfa;
-  }
-
-  .solution-card__number {
-    color: rgba(255, 255, 255, 0.2);
-    font-size: 28px;
-    font-weight: 800;
-  }
-
-  .solution-card h3 {
-    margin-bottom: 13px;
-    color: var(--color-text);
-    font-size: 19px;
-  }
-
-  .solution-card > p {
-    margin-bottom: 22px;
-    color: var(--color-text-muted);
-    font-size: 13px;
-    line-height: 1.8;
-  }
-
-  .solution-card__tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 25px;
-  }
-
-  .solution-card__tags span {
-    padding: 5px 9px;
-    border: 1px solid var(--color-border);
-    border-radius: 5px;
-    color: var(--color-text-muted);
-    font-size: 10px;
-  }
-
   .solution-card__link {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-top: auto;
-    padding-top: 15px;
-    border-top: 1px solid var(--color-border);
-    color: var(--color-cyan);
-    font-size: 12px;
-    font-weight: 600;
+    margin-top: auto; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.08);
+    display: inline-flex; align-items: center; justify-content: space-between; gap: 12px;
+    color: #dceafb; font-size: 13px; font-weight: 700; transition: color 0.22s ease;
   }
-
-  .solution-card__link span {
-    font-size: 19px;
-    transition: transform 0.3s ease;
-  }
-
-  .solution-card__link:hover span {
-    transform: translateX(5px);
-  }
-
-  @media (max-width: 900px) {
-    .solutions__grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (max-width: 600px) {
-    .solutions {
-      padding: 70px 0;
-    }
-
-    .solutions__grid {
-      grid-template-columns: 1fr;
-    }
-
-    .solution-card {
-      min-height: 300px;
-    }
-  }
+  .solution-card__link:hover { color: #35d0f2; }
+  .solution-card__link svg { transition: transform 0.22s ease; }
+  .solution-card__link:hover svg { transform: translateX(4px); }
+  @media (max-width: 980px) { .solutions__grid { grid-template-columns: 1fr; } .solution-card { min-height: auto; } }
+  @media (max-width: 640px) { .section-block { padding: 72px 0; } .solution-card { padding: 24px; } }
 </style>

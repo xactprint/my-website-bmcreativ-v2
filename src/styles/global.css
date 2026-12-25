@@ -1,44 +1,34 @@
-/* =========================================
-   BMCreativ - Global Styles
-   Direction artistique : Tech Premium
-   ========================================= */
-
-/* 1. Variables globales */
-:root {
-    /* Couleurs principales */
-    --color-bg: #080d1a;
-    --color-bg-secondary: #0d1528;
-    --color-surface: #111d35;
-
-    /* Couleurs de texte */
-    --color-text: #f5f7ff;
-    --color-text-muted: #a6b0c5;
-
-    /* Couleurs d'accentuation */
-    --color-primary: #2878ff;
-    --color-primary-hover: #4a8fff;
-    --color-cyan: #20c5f5;
-
-    /* Bordures et effets */
+﻿:root {
+    --color-bg: #080a0f;
+    --color-bg-secondary: #0f131a;
+    --color-surface: #151a23;
+    --color-surface-2: #1b2230;
+    --color-text: #f5f7fb;
+    --color-text-muted: #a8b2c2;
+    --color-primary: #e6edf7;
+    --color-primary-hover: #ffffff;
+    --color-cyan: #8fd3ff;
+    --color-accent: #b8c7da;
     --color-border: rgba(255, 255, 255, 0.1);
-    --shadow-primary: 0 10px 35px rgba(40, 120, 255, 0.2);
-
-    /* Typographie */
-    --font-main: Arial, Helvetica, sans-serif;
-
-    /* Dimensions */
+    --color-border-strong: rgba(180, 205, 235, 0.28);
+    --shadow-primary: 0 18px 50px rgba(0, 0, 0, 0.28);
+    --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.22);
+    --radius-md: 14px;
+    --radius-lg: 22px;
+    --font-main: "Manrope", "Segoe UI", Arial, sans-serif;
+    --font-display: "Space Grotesk", "Manrope", "Segoe UI", Arial, sans-serif;
+    --font-arabic: "Readex Pro", "Manrope", "Segoe UI", Arial, sans-serif;
     --container-width: 1200px;
-    --header-height: 80px;
+    --header-height: 84px;
+    --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* 2. Reset CSS */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* 3. Comportement global */
 html {
     scroll-behavior: smooth;
     scroll-padding-top: var(--header-height);
@@ -52,9 +42,37 @@ body {
     font-family: var(--font-main);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    background-image:
+        radial-gradient(ellipse 65% 40% at 15% -5%, rgba(255, 255, 255, 0.07), transparent 60%),
+        radial-gradient(ellipse 45% 35% at 85% 10%, rgba(143, 211, 255, 0.08), transparent 60%),
+        linear-gradient(180deg, #080a0f 0%, #0b0f16 100%);
 }
 
-/* 4. Éléments communs */
+h1, h2, h3, h4 {
+    font-family: var(--font-display);
+}
+
+html[lang="ar"] body,
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] h4 {
+    font-family: var(--font-arabic);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.012) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(circle at center, black 35%, transparent 100%);
+    z-index: -1;
+}
+
 a {
     color: inherit;
     text-decoration: none;
@@ -77,21 +95,118 @@ svg {
     max-width: 100%;
 }
 
-/* 5. Conteneur principal */
 .container {
     width: min(100% - 40px, var(--container-width));
     margin-inline: auto;
 }
 
-/* 6. Sélection du texte */
+.section-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    color: #c7d6ea;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.section-kicker::before {
+    content: "";
+    width: 28px;
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #f0f4fa, #8ea2b8);
+}
+
+.section-title {
+    font-size: clamp(30px, 4.4vw, 50px);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+    color: #f8faff;
+}
+
+.section-title .accent {
+    color: #ffffff;
+    background: linear-gradient(120deg, #ffffff 0%, #aebdce 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.section-lead {
+    margin-top: 18px;
+    max-width: 640px;
+    color: var(--color-text-muted);
+    font-size: 16px;
+    line-height: 1.85;
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 24px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: linear-gradient(135deg, #f2f5f9 0%, #cfd8e3 100%);
+    color: #12161d;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+    transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition), filter var(--transition);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32);
+    filter: brightness(1.02);
+}
+
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 24px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.03);
+    color: #eef3ff;
+    font-size: 14px;
+    font-weight: 600;
+    transition: border-color var(--transition), background-color var(--transition), transform var(--transition);
+}
+
+.btn-secondary:hover {
+    border-color: rgba(255, 255, 255, 0.42);
+    background: rgba(255, 255, 255, 0.07);
+    transform: translateY(-2px);
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.stagger-1 { transition-delay: 0.05s; }
+.stagger-2 { transition-delay: 0.12s; }
+.stagger-3 { transition-delay: 0.19s; }
+.stagger-4 { transition-delay: 0.26s; }
+
 ::selection {
     background-color: var(--color-primary);
     color: white;
 }
 
-/* 7. Accessibilité : réduire les animations si demandé */
 @media (prefers-reduced-motion: reduce) {
-
     *,
     *::before,
     *::after {
@@ -99,5 +214,10 @@ svg {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1 !important;
+        transform: none !important;
     }
 }

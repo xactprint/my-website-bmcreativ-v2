@@ -12,7 +12,8 @@
     "contact": "Contact",
     "label": "Main navigation",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "legal": "Legal notice"
   },
   "hero": {
     "badge": "Digital Solutions & Creative Technologies",
@@ -92,9 +93,9 @@
     "title": "ABOUT BMCREATIV",
     "subtitle": "Technology serving your ambitions.",
     "headline": "supporting your digital projects.",
-    "description": "BMCreativ is a digital agency combining technological expertise, creativity and innovation to support businesses in their digital transformation.",
-    "paragraph1": "With more than two decades of experience in the digital field, our approach is based on understanding needs, identifying relevant solutions and delivering practical projects.",
-    "paragraph2": "From software development to digital design and professional training, BMCreativ puts technology at the service of performance and growth.",
+    "description": "BMCreativ is an independent digital studio founded by Bennamane Mourad, Full Stack developer, digital consultant, and professional trainer. It supports businesses in their digital transformation through web solutions, business software, digital design, and training.",
+    "paragraph1": "",
+    "paragraph2": "",
     "experience": "More than 20 years of experience",
     "experienceLabel": "Years of experience",
     "experienceDescription": "In the digital field",
@@ -160,6 +161,40 @@
     "services": "Our services",
     "contact": "Contact",
     "copyright": "All rights reserved.",
-    "madeWith": "Made with passion by "
+    "madeWith": "Made with passion by ",
+    "legal": "Legal notice"
+  },
+  "legal": {
+    "title": "Legal notice",
+    "subtitle": "Legal information about BMCreativ.",
+    "eyebrow": "LEGAL INFORMATION",
+    "intro": "In the interest of transparency, this page outlines the identity of the website publisher and the legal framework of the activity.",
+    "publisherTitle": "Website publisher",
+    "publisherNameLabel": "Name / Owner",
+    "publisherName": "Bennamane Mourad",
+    "brandLabel": "Business name",
+    "brand": "BMCreativ",
+    "statusLabel": "Legal status",
+    "status": "Self-employed / independent entrepreneur (auto-entrepreneur)",
+    "activityLabel": "Activity",
+    "activity": "Digital studio: web and software development, digital design, consulting, and professional training.",
+    "contactTitle": "Contact",
+    "emailLabel": "Email",
+    "email": "contact@bmcreativ.com",
+    "websiteLabel": "Website",
+    "website": "https://www.bmcreativ.com",
+    "locationLabel": "Country",
+    "location": "Algeria",
+    "hostingTitle": "Hosting",
+    "hostingText": "This website is hosted by a web hosting provider. Technical hosting details can be provided upon request.",
+    "ipTitle": "Intellectual property",
+    "ipText": "All content on this website (texts, visuals, graphic elements, logo, and structure) is protected. Any reproduction or use without prior authorization is prohibited.",
+    "responsibilityTitle": "Liability",
+    "responsibilityText": "BMCreativ strives to provide accurate and up-to-date information. However, the publisher cannot be held liable for errors, omissions, or temporary unavailability of the website."
+  },
+  "references": {
+    "eyebrow": "THEY TRUSTED US",
+    "title": "References",
+    "subtitle": "Companies, institutions and organizations that placed their trust in us."
   }
 }

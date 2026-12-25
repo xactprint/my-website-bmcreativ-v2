@@ -1,0 +1,137 @@
+---
+import fr from "../../i18n/fr.json";
+
+interface Props {
+  t: typeof fr;
+}
+
+const { t } = Astro.props;
+const r = (t as any).references;
+
+const logos = [
+  { file: "3ds.jpg", name: "3DS" },
+  { file: "AADL_logo.png", name: "AADL" },
+  { file: "al_telecom.jpg", name: "Algérie Télécom" },
+  { file: "apn.webp", name: "APN" },
+  { file: "ats.png", name: "ATS" },
+  { file: "cetic-logo.png", name: "CETIC" },
+  { file: "cgmp_logo.jpg", name: "CGMP" },
+  { file: "clicAcademey.jpg", name: "Clic Academy" },
+  { file: "geni-soft.gif", name: "Geni Soft" },
+  { file: "ibnrochd.jpg", name: "Ibn Rochd" },
+  { file: "kampus22.jpg", name: "Kampus 22" },
+  { file: "langfr-500px-AlgeriePoste.svg.png", name: "Algérie Poste" },
+  { file: "meteo_alg.png", name: "Météo Algérie" },
+];
+---
+
+<section class="references" id="references" aria-label={r.title}>
+  <div class="container">
+    <div class="references__head reveal">
+      <p class="section-kicker">{r.eyebrow}</p>
+      <h2 class="section-title references__title">{r.title}</h2>
+      <p class="section-lead references__lead">{r.subtitle}</p>
+    </div>
+  </div>
+
+  <div class="references__band">
+    <div class="references__viewport">
+      <div class="references__track">
+        {[0, 1].map((copy) => (
+          <div class="references__group" aria-hidden={copy === 1 ? "true" : undefined}>
+            {logos.map((logo) => (
+              <div class="references__item">
+                <img
+                  src={`/logos/${logo.file}`}
+                  alt={copy === 1 ? "" : logo.name}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .references {
+    padding: 88px 0 96px;
+    overflow: hidden;
+    position: relative;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.005));
+  }
+  .references__head { max-width: 760px; margin-bottom: 44px; }
+  .references__title { margin-bottom: 10px; }
+  .references__lead { margin: 0; }
+
+  .references__band {
+    width: 70%;
+    max-width: 70%;
+    margin-inline: auto;
+  }
+  .references__viewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .references__track {
+    display: flex;
+    width: max-content;
+    animation: references-marquee 48s linear infinite;
+  }
+  .references__viewport:hover .references__track { animation-play-state: paused; }
+  .references__group {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    padding-right: 26px;
+    flex-shrink: 0;
+  }
+  .references__item {
+    flex-shrink: 0;
+    width: 240px;
+    height: 200px;
+    padding: 16px;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    background: #f3f3f3;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+  }
+  .references__item img {
+    display: block;
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    filter: grayscale(100%) contrast(1.05);
+    opacity: 0.85;
+    transition: filter 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+  }
+  .references__item:hover img {
+    filter: grayscale(0%) contrast(1);
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  @keyframes references-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @media (max-width: 640px) {
+    .references { padding: 64px 0 72px; }
+    .references__band { width: 88%; max-width: 88%; }
+    .references__item { width: 190px; height: 200px; padding: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .references__track { animation: none; }
+    .references__viewport { overflow-x: auto; }
+  }
+</style>

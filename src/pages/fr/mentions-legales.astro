@@ -1,0 +1,15 @@
+﻿---
+import MainLayout from "../../layouts/MainLayout.astro";
+import LegalNotice from "../../components/legal/LegalNotice.astro";
+import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const l = (t as any).legal;
+---
+
+<MainLayout lang={lang} title={`${t.meta.siteName} | ${l.title}`} description={l.subtitle}>
+  <main>
+    <LegalNotice t={t} />
+  </main>
+</MainLayout>

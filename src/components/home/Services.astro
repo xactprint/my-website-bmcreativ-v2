@@ -1,4 +1,4 @@
----
+﻿---
 import fr from "../../i18n/fr.json";
 
 interface Props {
@@ -8,60 +8,54 @@ interface Props {
 const { t } = Astro.props;
 
 const services = [
-  {
-    number: "01",
-    icon: "⌘",
-    title: t.services.web.title,
-    description: t.services.web.description,
-    color: "blue",
-  },
-  {
-    number: "02",
-    icon: "✦",
-    title: t.services.design.title,
-    description: t.services.design.description,
-    color: "purple",
-  },
-  {
-    number: "03",
-    icon: "▣",
-    title: t.services.training.title,
-    description: t.services.training.description,
-    color: "green",
-  },
-  {
-    number: "04",
-    icon: "◈",
-    title: t.services.creative.title,
-    description: t.services.creative.description,
-    color: "orange",
-  },
+  { number: "01", key: "web", icon: "code", title: t.services.web.title, description: t.services.web.description },
+  { number: "02", key: "design", icon: "pen", title: t.services.design.title, description: t.services.design.description },
+  { number: "03", key: "training", icon: "cap", title: t.services.training.title, description: t.services.training.description },
+  { number: "04", key: "creative", icon: "spark", title: t.services.creative.title, description: t.services.creative.description },
 ];
 ---
 
-<section class="services" id="services">
+<section class="services section-block" id="services">
   <div class="container">
-    <div class="services__heading">
-      <span class="services__eyebrow">{t.services.title}</span>
-
-      <h2 class="services__title">{t.services.subtitle}</h2>
+    <div class="services__head reveal">
+      <div>
+        <p class="section-kicker">{t.services.title}</p>
+        <h2 class="section-title services__title">{t.services.subtitle}</h2>
+      </div>
+      <p class="services__lead">{t.meta.tagline}</p>
     </div>
 
     <div class="services__grid">
-      {services.map((service) => (
-        <article class={`service-card service-card--${service.color}`}>
+      {services.map((service, i) => (
+        <article class={`service-card reveal stagger-${(i % 4) + 1}`}>
           <div class="service-card__top">
+            <span class="service-card__icon" aria-hidden="true">
+              {service.icon === "code" && (
+                <svg viewBox="0 0 24 24" fill="none"><path d="m8 9-3 3 3 3M16 9l3 3-3 3M13 7l-2 10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              )}
+              {service.icon === "pen" && (
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 20h9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M16.5 3.5a2.1 2.1 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+              )}
+              {service.icon === "cap" && (
+                <svg viewBox="0 0 24 24" fill="none"><path d="m3 9 9-5 9 5-9 5-9-5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7 11.5V15c0 1.7 2.2 3 5 3s5-1.3 5-3v-3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              )}
+              {service.icon === "spark" && (
+                <svg viewBox="0 0 24 24" fill="none"><path d="m12 3 1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M18.5 14.5 19.4 17l2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.5Z" fill="currentColor" opacity=".7"/></svg>
+              )}
+            </span>
             <span class="service-card__number">{service.number}</span>
-            <span class="service-card__icon">{service.icon}</span>
           </div>
 
-          <h3>{service.title}</h3>
+          <h3 class="service-card__title">{service.title}</h3>
+          <p class="service-card__desc">{service.description}</p>
 
-          <p>{service.description}</p>
-
-          <a href="#contact" class="service-card__link">
-            {t.navigation.contact} <span aria-hidden="true">→</span>
-          </a>
+          <div class="service-card__footer">
+            <span class="service-card__line" aria-hidden="true"></span>
+            <a href="#contact" class="service-card__link">
+              <span>{t.navigation.contact}</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
         </article>
       ))}
     </div>
@@ -69,156 +63,137 @@ const services = [
 </section>
 
 <style>
-  .services {
-    padding: 110px 0;
+  .section-block { padding: 96px 0; }
+  .services__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 32px;
+    align-items: end;
+    margin-bottom: 42px;
   }
-
-  .services__heading {
-    max-width: 700px;
-    margin-bottom: 55px;
+  .services__title { max-width: 760px; }
+  .services__lead {
+    color: #aab8ce;
+    font-size: 15px;
+    line-height: 1.9;
+    max-width: 520px;
+    justify-self: end;
+    padding-bottom: 8px;
   }
-
-  .services__eyebrow {
-    color: var(--color-cyan);
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 2px;
-  }
-
-  .services__title {
-    margin: 18px 0;
-    font-size: clamp(32px, 4vw, 46px);
-    line-height: 1.2;
-  }
-
-  .services__title span {
-    display: block;
-    color: var(--color-primary);
-  }
-
-  .services__intro {
-    max-width: 600px;
-    color: var(--color-text-muted);
-    font-size: 16px;
-    line-height: 1.8;
-  }
-
   .services__grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 22px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
   }
-
   .service-card {
+    position: relative;
     display: flex;
     flex-direction: column;
-    min-height: 310px;
-    padding: 25px;
-    border: 1px solid var(--color-border);
-    border-radius: 16px;
-    background: var(--color-surface);
-    transition:
-      transform 0.3s ease,
-      border-color 0.3s ease;
+    min-height: 320px;
+    padding: 28px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.02));
+    border: 1px solid rgba(255,255,255,0.09);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, background-color 0.28s ease;
+    overflow: hidden;
   }
-
+  .service-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #35d0f2, #2f7df6, transparent);
+    opacity: 0;
+    transition: opacity 0.28s ease;
+  }
   .service-card:hover {
-    transform: translateY(-8px);
+    transform: translateY(-6px);
+    border-color: rgba(53, 208, 242, 0.28);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.22);
+    background: linear-gradient(180deg, rgba(255,255,255,0.065), rgba(255,255,255,0.025));
   }
-
+  .service-card:hover::before { opacity: 1; }
   .service-card__top {
     display: flex;
+    align-items: flex-start;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: 35px;
+    gap: 16px;
+    margin-bottom: 28px;
   }
-
-  .service-card__number {
-    color: var(--color-text-muted);
-    font-size: 13px;
-  }
-
   .service-card__icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
     display: grid;
     place-items: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
-    font-size: 27px;
-    background: rgba(255, 255, 255, 0.08);
+    color: #6bcfff;
+    background: linear-gradient(180deg, rgba(47,125,246,0.22), rgba(47,125,246,0.08));
+    border: 1px solid rgba(53, 208, 242, 0.18);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
   }
-
-  .service-card h3 {
-    margin-bottom: 15px;
-    font-size: 19px;
-    line-height: 1.4;
+  .service-card__icon svg { width: 24px; height: 24px; }
+  .service-card__number {
+    font-size: 12px;
+    font-weight: 700;
+    color: #6f809a;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    padding-top: 4px;
   }
-
-  .service-card p {
-    margin-bottom: 25px;
-    color: var(--color-text-muted);
+  .service-card__title {
+    margin: 0 0 14px;
+    font-size: 22px;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    font-weight: 750;
+    color: #f5f8ff;
+    max-width: 260px;
+  }
+  .service-card__desc {
+    margin: 0;
+    color: #a7b5ca;
     font-size: 14px;
-    line-height: 1.7;
+    line-height: 1.85;
+    max-width: 290px;
   }
-
-  .service-card__link {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  .service-card__footer {
     margin-top: auto;
+    padding-top: 26px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .service-card__line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.12), rgba(255,255,255,0));
+  }
+  .service-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #dce9fb;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: color 0.22s ease, gap 0.22s ease;
   }
+  .service-card__link:hover { color: #35d0f2; gap: 11px; }
+  .service-card__link svg { transition: transform 0.22s ease; }
+  .service-card__link:hover svg { transform: translate(2px, -2px); }
 
-  .service-card--blue:hover {
-    border-color: #2878ff;
+  @media (max-width: 1180px) {
+    .services__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-
-  .service-card--blue .service-card__icon,
-  .service-card--blue .service-card__link {
-    color: #58a6ff;
+  @media (max-width: 860px) {
+    .services__head { grid-template-columns: 1fr; gap: 10px; margin-bottom: 32px; }
+    .services__lead { justify-self: start; max-width: 640px; padding-bottom: 0; }
   }
-
-  .service-card--purple:hover {
-    border-color: #a477ff;
-  }
-
-  .service-card--purple .service-card__icon,
-  .service-card--purple .service-card__link {
-    color: #c4a0ff;
-  }
-
-  .service-card--green:hover {
-    border-color: #20c5a0;
-  }
-
-  .service-card--green .service-card__icon,
-  .service-card--green .service-card__link {
-    color: #55e0bd;
-  }
-
-  .service-card--orange:hover {
-    border-color: #ff956b;
-  }
-
-  .service-card--orange .service-card__icon,
-  .service-card--orange .service-card__link {
-    color: #ffb18c;
-  }
-
-  @media (max-width: 1024px) {
-    .services__grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (max-width: 600px) {
-    .services {
-      padding: 75px 0;
-    }
-
-    .services__grid {
-      grid-template-columns: 1fr;
-    }
+  @media (max-width: 640px) {
+    .section-block { padding: 72px 0; }
+    .services__grid { grid-template-columns: 1fr; }
+    .service-card { min-height: auto; padding: 24px; }
+    .service-card__title { max-width: none; font-size: 21px; }
   }
 </style>

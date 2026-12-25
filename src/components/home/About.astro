@@ -1,4 +1,4 @@
----
+﻿---
 import fr from "../../i18n/fr.json";
 
 interface Props {
@@ -8,70 +8,73 @@ interface Props {
 const { t } = Astro.props;
 
 const expertise = [
-  {
-    number: "01",
-    title: t.about.expertiseItems.technology.title,
-    description: t.about.expertiseItems.technology.description,
-  },
-  {
-    number: "02",
-    title: t.about.expertiseItems.design.title,
-    description: t.about.expertiseItems.design.description,
-  },
-  {
-    number: "03",
-    title: t.about.expertiseItems.training.title,
-    description: t.about.expertiseItems.training.description,
-  },
+  { number: "01", title: t.about.expertiseItems.technology.title, description: t.about.expertiseItems.technology.description },
+  { number: "02", title: t.about.expertiseItems.design.title, description: t.about.expertiseItems.design.description },
+  { number: "03", title: t.about.expertiseItems.training.title, description: t.about.expertiseItems.training.description },
 ];
 ---
 
-<section class="about section" id="about">
-  <div class="container">
-    <div class="about__grid">
-      <!-- Présentation -->
-      <div class="about__content">
-        <span class="about__badge">{t.about.title}</span>
-
-        <h2>
-          {t.about.experience}
-          <span>{t.about.headline}</span>
-        </h2>
-
-        <p class="about__intro">{t.about.description}</p>
-
-        <p class="about__text">{t.about.paragraph1}</p>
-
-        <p class="about__text">{t.about.paragraph2}</p>
-
-        <a href="#contact" class="about__cta">
+<section class="about section-block" id="about">
+  <div class="container about__grid">
+    <div class="about__content reveal">
+      <p class="section-kicker">{t.about.title}</p>
+      <h2 class="section-title about__title">
+        {t.about.experience}{" "}
+        <span class="accent">{t.about.headline}</span>
+      </h2>
+      <p class="about__lead">{t.about.description}</p>
+      {(t.about.paragraph1 || t.about.paragraph2) && (
+        <div class="about__text-block">
+          {t.about.paragraph1 && <p>{t.about.paragraph1}</p>}
+          {t.about.paragraph2 && <p>{t.about.paragraph2}</p>}
+        </div>
+      )}
+      <div class="about__actions">
+        <a href="#contact" class="btn-primary">
           {t.projects.cta}
-          <span aria-hidden="true">→</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </div>
+      <div class="about__signature">
+        <span class="about__sig-line" aria-hidden="true"></span>
+        <span class="about__sig-text">{t.meta.siteName}</span>
+      </div>
+    </div>
 
-      <!-- Expertise -->
-      <div class="about__expertise">
-        <div class="about__experience">
-          <strong>
-            20<span>+</span>
-          </strong>
-          <div>
-            <b>{t.about.experienceLabel}</b>
-            <small>{t.about.experienceDescription}</small>
+    <div class="about__panel reveal stagger-2">
+      <div class="about__panel-inner">
+        <div class="about__metric">
+          <div class="about__metric-value" aria-hidden="true">
+            <span class="about__metric-number">20</span><span class="about__metric-plus">+</span>
+          </div>
+          <div class="about__metric-meta">
+            <strong>{t.about.experienceLabel}</strong>
+            <span>{t.about.experienceDescription}</span>
           </div>
         </div>
 
-        <div class="about__expertise-list">
+        <div class="about__divider"></div>
+
+        <div class="about__expertise">
           {expertise.map((item) => (
-            <article class="expertise-item">
-              <span class="expertise-item__number">{item.number}</span>
-              <div>
+            <article class="expertise-row">
+              <div class="expertise-row__num">{item.number}</div>
+              <div class="expertise-row__body">
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
               </div>
+              <div class="expertise-row__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
             </article>
           ))}
+        </div>
+
+        <div class="about__panel-foot">
+          <div class="about__panel-badge">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 14.8 8.2 20.5 9 16.3 13.1 17.4 19 12 16.1 6.6 19 7.7 13.1 3.5 9l5.7-.8L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            <span>{t.meta.tagline}</span>
+          </div>
         </div>
       </div>
     </div>
@@ -79,166 +82,113 @@ const expertise = [
 </section>
 
 <style>
-  .about {
-    padding: 110px 0;
-  }
-
+  .section-block { padding: 96px 0; }
   .about__grid {
     display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    align-items: center;
-    gap: 75px;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 56px;
+    align-items: start;
   }
-
-  .about__badge {
-    display: inline-block;
-    margin-bottom: 22px;
-    color: var(--color-cyan);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 2px;
-  }
-
-  .about__content h2 {
-    margin-bottom: 25px;
-    color: var(--color-text);
-    font-size: clamp(29px, 4vw, 43px);
-    line-height: 1.25;
-  }
-
-  .about__content h2 span {
-    color: var(--color-primary);
-  }
-
-  .about__intro {
-    margin-bottom: 17px;
-    color: var(--color-text);
-    font-size: 15px;
+  .about__title { margin-bottom: 24px; max-width: 720px; }
+  .about__lead {
+    font-size: 17px;
     line-height: 1.9;
+    color: #dbe6f7;
+    max-width: 640px;
+    margin: 0 0 20px;
   }
-
-  .about__text {
-    margin-bottom: 15px;
-    color: var(--color-text-muted);
-    font-size: 13px;
-    line-height: 1.9;
-  }
-
-  .about__cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 20px;
-    margin-top: 20px;
-    padding: 13px 20px;
-    border: 1px solid var(--color-primary);
-    border-radius: 7px;
-    color: white;
-    font-size: 13px;
-    font-weight: 600;
-    transition: background 0.3s ease;
-  }
-
-  .about__cta:hover {
-    background: var(--color-primary);
-  }
-
-  .about__cta span {
-    font-size: 19px;
-  }
-
-  .about__expertise {
-    padding: 35px;
-    border: 1px solid var(--color-border);
-    border-radius: 18px;
-    background: linear-gradient(145deg, #111f3b, #0b1427);
-  }
-
-  .about__experience {
+  .about__text-block { display: grid; gap: 14px; max-width: 640px; }
+  .about__text-block p { margin: 0; color: #a8b7cd; font-size: 14px; line-height: 1.95; }
+  .about__actions { margin-top: 32px; }
+  .about__signature {
+    margin-top: 28px;
     display: flex;
     align-items: center;
-    gap: 20px;
-    margin-bottom: 35px;
-    padding-bottom: 30px;
-    border-bottom: 1px solid var(--color-border);
+    gap: 14px;
   }
+  .about__sig-line { width: 34px; height: 1px; background: linear-gradient(90deg, #35d0f2, transparent); }
+  .about__sig-text { font-size: 13px; font-weight: 700; color: #8ea2be; letter-spacing: 0.04em; }
 
-  .about__experience > strong {
-    color: var(--color-cyan);
-    font-size: 65px;
-    line-height: 1;
+  .about__panel { position: relative; }
+  .about__panel-inner {
+    position: relative;
+    padding: 34px;
+    border-radius: 24px;
+    background: linear-gradient(180deg, rgba(20, 32, 58, 0.92), rgba(12, 19, 36, 0.96));
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    overflow: hidden;
   }
-
-  .about__experience > strong span {
-    color: var(--color-primary);
+  .about__panel-inner::before {
+    content: "";
+    position: absolute; top: -120px; right: -80px; width: 260px; height: 260px;
+    background: radial-gradient(circle, rgba(47,125,246,0.22), transparent 68%);
+    pointer-events: none;
   }
-
-  .about__experience b,
-  .about__experience small {
-    display: block;
-  }
-
-  .about__experience b {
-    color: white;
-    font-size: 14px;
-  }
-
-  .about__experience small {
-    margin-top: 5px;
-    color: var(--color-text-muted);
-    font-size: 11px;
-  }
-
-  .about__expertise-list {
+  .about__metric {
     display: flex;
-    flex-direction: column;
-    gap: 27px;
+    align-items: flex-end;
+    gap: 22px;
+    padding-bottom: 28px;
   }
-
-  .expertise-item {
-    display: flex;
-    gap: 17px;
+  .about__metric-value { display: flex; align-items: flex-start; line-height: 1; }
+  .about__metric-number {
+    font-size: clamp(64px, 6vw, 84px);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    background: linear-gradient(180deg, #7fd8ff 0%, #35a6f2 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   }
-
-  .expertise-item__number {
-    color: var(--color-cyan);
-    font-size: 13px;
-    font-weight: 700;
+  .about__metric-plus {
+    font-size: 38px; font-weight: 800; color: #5aa2ff; margin-top: 10px; margin-left: 2px;
   }
+  .about__metric-meta { padding-bottom: 10px; max-width: 260px; }
+  .about__metric-meta strong { display: block; font-size: 16px; color: #f3f7ff; margin-bottom: 6px; line-height: 1.35; }
+  .about__metric-meta span { display: block; font-size: 12px; color: #93a5be; line-height: 1.7; }
+  .about__divider { height: 1px; background: linear-gradient(90deg, rgba(53,208,242,0.3), rgba(255,255,255,0.06) 40%, transparent); margin-bottom: 10px; }
 
-  .expertise-item h3 {
-    margin-bottom: 7px;
-    color: white;
-    font-size: 15px;
+  .about__expertise { display: flex; flex-direction: column; }
+  .expertise-row {
+    display: grid;
+    grid-template-columns: 44px minmax(0,1fr) 28px;
+    gap: 14px;
+    align-items: start;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    transition: transform 0.22s ease;
   }
-
-  .expertise-item p {
-    color: var(--color-text-muted);
-    font-size: 12px;
-    line-height: 1.8;
+  .expertise-row:last-child { border-bottom: none; padding-bottom: 6px; }
+  .expertise-row:hover { transform: translateX(4px); }
+  .expertise-row__num {
+    font-size: 12px; font-weight: 800; color: #35d0f2; letter-spacing: 0.08em;
+    padding-top: 3px; font-variant-numeric: tabular-nums;
   }
-
-  @media (max-width: 850px) {
-    .about__grid {
-      grid-template-columns: 1fr;
-      gap: 45px;
-    }
-
-    .about__expertise {
-      max-width: 600px;
-    }
+  .expertise-row__body h3 { margin: 0 0 6px; font-size: 17px; color: #f2f6ff; letter-spacing: -0.01em; }
+  .expertise-row__body p { margin: 0; font-size: 13px; line-height: 1.8; color: #9caecc; max-width: 420px; }
+  .expertise-row__icon {
+    width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center;
+    color: #6f84a3; margin-top: 2px; transition: color 0.2s ease, transform 0.2s ease;
   }
+  .expertise-row:hover .expertise-row__icon { color: #35d0f2; transform: translateX(2px); }
+  .expertise-row__icon svg { width: 16px; height: 16px; }
 
-  @media (max-width: 550px) {
-    .about {
-      padding: 75px 0;
-    }
+  .about__panel-foot { padding-top: 18px; margin-top: 8px; border-top: 1px solid rgba(255,255,255,0.07); }
+  .about__panel-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: #9fb3ce; font-size: 12px; font-weight: 600;
+  }
+  .about__panel-badge svg { width: 16px; height: 16px; color: #5aa2ff; flex-shrink: 0; }
 
-    .about__expertise {
-      padding: 25px 20px;
-    }
-
-    .about__experience > strong {
-      font-size: 52px;
-    }
+  @media (max-width: 980px) {
+    .about__grid { grid-template-columns: 1fr; gap: 36px; }
+    .about__panel { max-width: 720px; }
+  }
+  @media (max-width: 640px) {
+    .section-block { padding: 72px 0; }
+    .about__panel-inner { padding: 24px; }
+    .about__metric { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .about__metric-meta { padding-bottom: 0; }
+    .expertise-row { grid-template-columns: 38px minmax(0,1fr); }
+    .expertise-row__icon { display: none; }
   }
 </style>
