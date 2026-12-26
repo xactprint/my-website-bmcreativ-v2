@@ -80,6 +80,8 @@ const whatsapp = "213661547273";
         <form
           id="contact-form"
           class="contact__form"
+          action="https://formsubmit.co/xactprint@gmail.com"
+          method="POST"
           data-sending={t.contact.formSending}
           data-success={t.contact.formSuccess}
           data-error={t.contact.formError}
@@ -118,6 +120,9 @@ const whatsapp = "213661547273";
           </button>
           <p class="contact__form-status" role="status" aria-live="polite" hidden></p>
           <p class="contact__form-note">{t.contact.formNote}</p>
+          <noscript>
+            <p class="contact__form-note">{t.contact.formNote}</p>
+          </noscript>
         </form>
       </div>
     </div>

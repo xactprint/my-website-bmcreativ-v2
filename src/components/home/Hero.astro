@@ -10,7 +10,7 @@ interface Props {
 const { t } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const ui = getUI(lang);
-const shot = existsSync("public/images/projects/hissabi.jpg");
+const shot = existsSync("public/images/projects/hissabi.webp");
 ---
 
 <section class="hero draft">
@@ -19,7 +19,7 @@ const shot = existsSync("public/images/projects/hissabi.jpg");
       <div class="hero__content">
         <span class="eyebrow hero__eyebrow">{ui.hero.eyebrow}</span>
         <h1 class="hero__title">
-          <span>{ui.hero.titleLead}</span>
+          <span>{ui.hero.titleLead}{" "}</span>
           <em>{ui.hero.titleEmphasis}</em>
         </h1>
         <p class="lead hero__desc">{t.hero.description}</p>
@@ -45,7 +45,14 @@ const shot = existsSync("public/images/projects/hissabi.jpg");
             <div class="plate__visual">
               {
                 shot ? (
-                  <img src="/images/projects/hissabi.jpg" alt={ui.hero.plateCaption} />
+                  <img
+                    src="/images/projects/hissabi.webp"
+                    alt={ui.hero.plateAlt}
+                    width="1283"
+                    height="815"
+                    fetchpriority="high"
+                    decoding="async"
+                  />
                 ) : (
                   <div class="mockup">
                     <div class="mockup__top">

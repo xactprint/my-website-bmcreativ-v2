@@ -1,0 +1,36 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+---
+
+<MainLayout
+  lang="fr"
+  title="Page introuvable (404) | BMCreativ"
+  description="La page demandée n'existe pas ou a été déplacée. Retrouvez nos réalisations, nos formations et nos coordonnées."
+  noindex
+>
+  <main id="main-content">
+    <section class="section">
+      <div class="container">
+        <div class="dossier-head">
+          <div class="dossier-head__code">
+            <span class="eyebrow" dir="ltr">Erreur 404</span>
+            <div class="dossier-head__ruler" aria-hidden="true"></div>
+          </div>
+          <div>
+            <h1 class="dossier-head__title">Page introuvable.</h1>
+            <p class="lead dossier-head__subtitle">
+              La page demandée n'existe pas ou a été déplacée. Utilisez les liens
+              ci-dessous pour poursuivre votre visite.
+            </p>
+          </div>
+        </div>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="/fr/">Retour à l'accueil</a>
+          <a class="btn btn--outline" href="/fr/formations/">Formations</a>
+          <a class="btn btn--outline" href="/fr/coaching-mentorat/">Coaching & Mentorat</a>
+          <a class="btn btn--outline" href="/fr/#contact">Contact</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</MainLayout>

@@ -7,6 +7,20 @@ export default defineConfig({
     trailingSlash: "always",
 
     integrations: [
-        sitemap(),
+        sitemap({
+            filter: (page) => page !== "https://www.bmcreativ.com/",
+            serialize: (item) => ({
+                ...item,
+                lastmod: new Date(),
+            }),
+            i18n: {
+                defaultLocale: "fr",
+                locales: {
+                    fr: "fr-DZ",
+                    ar: "ar-DZ",
+                    en: "en",
+                },
+            },
+        }),
     ],
 });

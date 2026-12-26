@@ -4,10 +4,18 @@ import Formations from "../../components/formations/Formations.astro";
 import Contact from "../../components/home/Contact.astro";
 import { getLangFromUrl, useTranslations } from "../../i18n/utils";
 import { getFormationsContent } from "../../i18n/formations";
+import { breadcrumbSchema, courseCatalogSchema } from "../../lib/seo";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const c = getFormationsContent(lang);
+const schema = [
+  courseCatalogSchema(lang, c),
+  breadcrumbSchema(lang, [
+    { name: t.navigation.home, path: `/${lang}/` },
+    { name: c.hero.title, path: `/${lang}/formations/` },
+  ]),
+];
 ---
 
 <MainLayout
@@ -15,8 +23,9 @@ const c = getFormationsContent(lang);
   title={c.metaTitle}
   description={c.metaDescription}
   path="formations/"
+  schema={schema}
 >
-  <main>
+  <main id="main-content">
     <Formations lang={lang} />
     <Contact t={t} />
   </main>

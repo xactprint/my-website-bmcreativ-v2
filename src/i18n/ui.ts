@@ -19,6 +19,7 @@ const ui = {
       spec: "Échelle 1:1 · Rév. 2026",
       plateLabel: "Pl. 01 / Fiche produit",
       plateCaption: "Hissabi Free",
+      plateAlt: "Capture d'écran du tableau de bord de l'application Hissabi Free",
       plateNote: "Étude & réalisation — BMCreativ",
       metrics: [
         { value: "20+", label: "Années de pratique" },
@@ -115,6 +116,7 @@ const ui = {
       spec: "المقياس 1:1 · مراجعة 2026",
       plateLabel: "لوحة 01 / بطاقة منتج",
       plateCaption: "Hissabi Free",
+      plateAlt: "لقطة شاشة للوحة تحكم تطبيق Hissabi Free",
       plateNote: "دراسة وتنفيذ — BMCreativ",
       metrics: [
         { value: "+20", label: "سنة من الممارسة" },
@@ -211,6 +213,7 @@ const ui = {
       spec: "Scale 1:1 · Rev. 2026",
       plateLabel: "Pl. 01 / Product sheet",
       plateCaption: "Hissabi Free",
+      plateAlt: "Screenshot of the Hissabi Free application dashboard",
       plateNote: "Study & build — BMCreativ",
       metrics: [
         { value: "20+", label: "Years in practice" },

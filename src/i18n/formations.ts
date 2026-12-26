@@ -61,10 +61,10 @@ export interface FormationsContent {
 const fr: FormationsContent = {
   metaTitle: "Formations professionnelles | BMCreativ",
   metaDescription:
-    "Offre de formation professionnelle BMCreativ : développement mobile, web design, développement web, audiovisuel, programmation et data analysis. Formations en présentiel, intra-entreprise ou sur mesure.",
+    "Offre de formation BMCreativ : développement mobile, web, audiovisuel, programmation et data. En présentiel, intra-entreprise ou sur mesure.",
   hero: {
     eyebrow: "Dossier BM · Formation professionnelle",
-    title: "Formations",
+    title: "Formations professionnelles",
     subtitle:
       "Une offre de formation orientée vers la pratique, les compétences opérationnelles et les besoins des entreprises.",
     paragraphs: [
@@ -325,10 +325,10 @@ const fr: FormationsContent = {
 const en: FormationsContent = {
   metaTitle: "Professional training | BMCreativ",
   metaDescription:
-    "BMCreativ professional training offer: mobile app development, web design, web development, audiovisual, programming and data analysis. On-site, in-house or tailor-made courses.",
+    "BMCreativ professional training: mobile app development, web design, audiovisual, programming and data analysis. On-site, in-house or tailor-made.",
   hero: {
-    eyebrow: "BM Dossier · Professional training",
-    title: "Training",
+    eyebrow: "Dossier BM · Professional training",
+    title: "Professional training",
     subtitle:
       "A training offer focused on practice, operational skills and business needs.",
     paragraphs: [
@@ -587,10 +587,10 @@ const en: FormationsContent = {
 const ar: FormationsContent = {
   metaTitle: "التكوين المهني | BMCreativ",
   metaDescription:
-    "عرض التكوين المهني من BMCreativ: تطوير تطبيقات الهاتف المحمول، تصميم الويب، تطوير الويب، السمعي البصري، البرمجة وتحليل البيانات. تكوين حضوري، داخل المؤسسة أو حسب الطلب.",
+    "عرض التكوين المهني من BMCreativ: تطوير تطبيقات الهاتف المحمول، تصميم الويب، السمعي البصري، البرمجة وتحليل البيانات. تكوين حضوري أو حسب الطلب.",
   hero: {
     eyebrow: "ملف BM · التكوين المهني",
-    title: "التكوين",
+    title: "التكوين المهني",
     subtitle:
       "عرض تكوين موجّه نحو الممارسة والكفاءات العملية واحتياجات المؤسسات.",
     paragraphs: [

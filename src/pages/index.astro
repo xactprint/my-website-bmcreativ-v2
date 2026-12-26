@@ -1,17 +1,20 @@
 ---
-return Astro.redirect("/fr/", 302);
+const target = "/fr/";
 ---
 
-<html lang="en">
+<!doctype html>
+<html lang="fr">
   <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Astro</title>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, follow" />
+    <meta http-equiv="refresh" content="0;url=/fr/" />
+    <link rel="canonical" href="https://www.bmcreativ.com/fr/" />
+    <title>BMCreativ — Redirection</title>
+    <script is:inline>
+      window.location.replace("/fr/");
+    </script>
   </head>
   <body>
-    <h1>Astro</h1>
+    <p><a href={target}>BMCreativ — Français</a></p>
   </body>
 </html>

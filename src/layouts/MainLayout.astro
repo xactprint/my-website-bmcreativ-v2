@@ -3,12 +3,15 @@ import "../styles/global.css";
 import Header from "../components/layout/Header.astro";
 import Footer from "../components/layout/Footer.astro";
 import { useTranslations } from "../i18n/utils";
+import { organizationSchema, webSiteSchema } from "../lib/seo";
 
 interface Props {
   title?: string;
   description?: string;
   lang?: "fr" | "ar" | "en";
   path?: string;
+  noindex?: boolean;
+  schema?: Record<string, unknown>[];
 }
 
 const {
@@ -16,6 +19,8 @@ const {
   description = "BMCreativ accompagne les entreprises dans leur transformation digitale : développement web, design et formation professionnelle.",
   lang = "fr",
   path = "",
+  noindex = false,
+  schema = [],
 } = Astro.props;
 
 // Direction d'affichage
@@ -45,6 +50,35 @@ const ogLocale = {
   en: "en_US",
 }[lang];
 
+const ogLocaleAlternates = {
+  fr: ["ar_DZ", "en_US"],
+  ar: ["fr_DZ", "en_US"],
+  en: ["fr_DZ", "ar_DZ"],
+}[lang];
+
+const ogImageAlt = {
+  fr: "BMCreativ – Solutions digitales et technologies créatives",
+  ar: "BMCreativ – حلول رقمية وتقنيات إبداعية",
+  en: "BMCreativ – Digital solutions and creative technologies",
+}[lang];
+
+const skipLabel = {
+  fr: "Aller au contenu",
+  ar: "تخطي إلى المحتوى",
+  en: "Skip to content",
+}[lang];
+
+// Polices chargées selon la langue (évite le chargement de l'arabe sur FR/EN)
+const fontFamilies =
+  lang === "ar"
+    ? "family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+    : "family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap";
+
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [organizationSchema(), webSiteSchema(), ...schema],
+}).replace(/</g, "\\u003c");
+
 // Traductions
 const t = useTranslations(lang);
 ---
@@ -52,41 +86,30 @@ const t = useTranslations(lang);
 <!doctype html>
 <html lang={lang} dir={direction}>
   <head>
-    <meta
-      property="og:image"
-      content="https://www.bmcreativ.com/images/og-bmcreativ.jpg"
-    />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="BMCreativ – Solutions digitales et technologies créatives"
-    />
-
-    <meta
-      name="twitter:image"
-      content="https://www.bmcreativ.com/images/og-bmcreativ.jpg"
-    />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- SEO principal -->
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- URL canonique -->
-    <link rel="canonical" href={canonicalURL.toString()} />
+    {!noindex && (
+      <>
+        <!-- URL canonique -->
+        <link rel="canonical" href={canonicalURL.toString()} />
 
-    <!-- Versions linguistiques -->
-    {Object.entries(languages).map(([locale, path]) => (
-      <link
-        rel="alternate"
-        hreflang={locale}
-        href={new URL(path, siteUrl).toString()}
-      />
-    ))}
+        <!-- Versions linguistiques -->
+        {Object.entries(languages).map(([locale, path]) => (
+          <link
+            rel="alternate"
+            hreflang={locale}
+            href={new URL(path, siteUrl).toString()}
+          />
+        ))}
+      </>
+    )}
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -95,23 +118,49 @@ const t = useTranslations(lang);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL.toString()} />
     <meta property="og:locale" content={ogLocale} />
+    {ogLocaleAlternates.map((locale) => (
+      <meta property="og:locale:alternate" content={locale} />
+    ))}
+    <meta
+      property="og:image"
+      content="https://www.bmcreativ.com/images/og-bmcreativ.jpg"
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
 
     <!-- Twitter / X -->
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta
+      name="twitter:image"
+      content="https://www.bmcreativ.com/images/og-bmcreativ.jpg"
+    />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <!-- Couleur du navigateur -->
     <meta name="theme-color" content="#101e4a" />
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" />
+    <link
+      rel="stylesheet"
+      href={`https://fonts.googleapis.com/css2?${fontFamilies}`}
+    />
 
-    <!-- Favicon -->
+    <!-- Favicon / icônes -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <script type="application/ld+json" set:html={jsonLd} />
   </head>
 
   <body>
+    <a class="skip-link" href="#main-content">{skipLabel}</a>
     <Header />
     <slot />
     <Footer t={t} />

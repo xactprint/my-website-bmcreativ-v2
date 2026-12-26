@@ -45,7 +45,7 @@ const links = [
 <header class="header" id="top">
   <div class="container header__inner">
     <a href={`/${lang}/`} class="brand" aria-label={`BMCreativ — ${t.navigation.home}`}>
-      <img class="stamp" src="/images/logo_bmcreativ.jpg" alt="" width="44" height="44" />
+      <img class="stamp" src="/images/logo_bmcreativ.jpg" alt="" width="44" height="44" decoding="async" />
       <span class="brand__text">
         <span class="brand__name"><b>BM</b>CREATIV</span>
         <span class="brand__sub">{ui.topbar.left}</span>
@@ -61,25 +61,34 @@ const links = [
     </nav>
 
     <div class="header__tools">
-      <div class="lang" aria-label="Language selector">
+      <div
+        class="lang"
+        aria-label={{ fr: "Sélecteur de langue", en: "Language selector", ar: "اختيار اللغة" }[lang]}
+      >
         <a
           href={`/fr/${subpage}`}
+          hreflang="fr-DZ"
+          lang="fr"
           class:list={["lang__link", { "lang__link--active": lang === "fr" }]}
           aria-current={lang === "fr" ? "page" : undefined}
         >FR</a>
         <a
           href={`/ar/${subpage}`}
+          hreflang="ar-DZ"
+          lang="ar"
           class:list={["lang__link", { "lang__link--active": lang === "ar" }]}
           aria-current={lang === "ar" ? "page" : undefined}
         >AR</a>
         <a
           href={`/en/${subpage}`}
+          hreflang="en"
+          lang="en"
           class:list={["lang__link", { "lang__link--active": lang === "en" }]}
           aria-current={lang === "en" ? "page" : undefined}
         >EN</a>
       </div>
 
-      <a class="btn btn--primary header__cta" href="#contact">
+      <a class="btn btn--primary header__cta" href={`/${lang}/#contact`}>
         {ui.header.cta}
       </a>
 

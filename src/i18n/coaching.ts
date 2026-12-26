@@ -39,9 +39,9 @@ export interface CoachingContent {
 }
 
 const fr: CoachingContent = {
-  metaTitle: "Coaching & Mentorat | BMCreativ",
+  metaTitle: "Coaching & Mentorat étudiant | BMCreativ",
   metaDescription:
-    "BMCreativ accompagne les étudiants et futurs diplômés : coaching en développement informatique, accompagnement PFE, coaching UI/UX et préparation à la soutenance.",
+    "BMCreativ accompagne étudiants et jeunes diplômés : coaching en développement informatique, accompagnement PFE, coaching UI/UX et préparation à la soutenance.",
   hero: {
     eyebrow: "Dossier BM · Coaching & Mentorat",
     title: "Coaching & Mentorat",
@@ -170,9 +170,9 @@ const fr: CoachingContent = {
 };
 
 const en: CoachingContent = {
-  metaTitle: "Coaching & Mentoring | BMCreativ",
+  metaTitle: "Student Coaching & Mentoring | BMCreativ",
   metaDescription:
-    "BMCreativ supports students and future graduates: software development coaching, graduation project supervision, UI/UX coaching and defence preparation.",
+    "BMCreativ supports students and graduates: software development coaching, graduation project (PFE) supervision, UI/UX coaching and defence preparation.",
   hero: {
     eyebrow: "BM Dossier · Coaching & Mentoring",
     title: "Coaching & Mentoring",
@@ -299,9 +299,9 @@ const en: CoachingContent = {
 };
 
 const ar: CoachingContent = {
-  metaTitle: "التدريب والإرشاد | BMCreativ",
+  metaTitle: "التدريب والإرشاد للطلبة | BMCreativ",
   metaDescription:
-    "ترافق BMCreativ الطلبة والخريجين: تدريب في تطوير البرمجيات، مواكبة مشاريع نهاية الدراسة، تدريب UI/UX والتحضير للمناقشة.",
+    "ترافق BMCreativ الطلبة والخريجين بمقاربة عملية: تدريب في تطوير البرمجيات، مواكبة مشاريع نهاية الدراسة (PFE)، تدريب UI/UX والتحضير للمناقشة.",
   hero: {
     eyebrow: "ملف BM · التدريب والإرشاد",
     title: "التدريب والإرشاد",

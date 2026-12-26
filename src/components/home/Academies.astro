@@ -12,19 +12,19 @@ const ui = getUI(lang);
 const wa = (m: string) => `https://wa.me/213661547273?text=${encodeURIComponent(m)}`;
 
 const logos = [
-  { file: "3ds.jpg", name: "3DS" },
-  { file: "AADL_logo.png", name: "AADL" },
-  { file: "al_telecom.jpg", name: "Algérie Télécom" },
-  { file: "apn.webp", name: "APN" },
-  { file: "ats.png", name: "ATS" },
-  { file: "cetic-logo.png", name: "CETIC" },
-  { file: "cgmp_logo.jpg", name: "CGMP" },
-  { file: "clicAcademey.jpg", name: "ClicAcademy" },
-  { file: "geni-soft.gif", name: "Geni-Soft" },
-  { file: "ibnrochd.jpg", name: "Ibn Rochd" },
-  { file: "kampus22.jpg", name: "Kampus 22" },
-  { file: "langfr-500px-AlgeriePoste.svg.png", name: "Algérie Poste" },
-  { file: "meteo_alg.png", name: "Météo Algérie" },
+  { file: "3ds.webp", name: "3DS", width: 400, height: 400 },
+  { file: "AADL_logo.webp", name: "AADL", width: 340, height: 261 },
+  { file: "al_telecom.webp", name: "Algérie Télécom", width: 400, height: 400 },
+  { file: "apn.webp", name: "APN", width: 686, height: 457 },
+  { file: "ats.webp", name: "ATS", width: 400, height: 400 },
+  { file: "cetic-logo.webp", name: "CETIC", width: 400, height: 400 },
+  { file: "cgmp_logo.webp", name: "CGMP", width: 200, height: 200 },
+  { file: "clicAcademey.webp", name: "ClicAcademy", width: 200, height: 200 },
+  { file: "geni-soft.gif", name: "Geni-Soft", width: 319, height: 83 },
+  { file: "ibnrochd.webp", name: "Ibn Rochd", width: 400, height: 400 },
+  { file: "kampus22.webp", name: "Kampus 22", width: 320, height: 200 },
+  { file: "algerie-poste.webp", name: "Algérie Poste", width: 335, height: 400 },
+  { file: "meteo_alg.webp", name: "Météo Algérie", width: 400, height: 299 },
 ];
 
 const message = {
@@ -61,7 +61,10 @@ const message = {
                 class="marquee__logo"
                 src={`/images/logos/${logo.file}`}
                 alt={duplicate ? "" : logo.name}
+                width={logo.width}
+                height={logo.height}
                 loading="lazy"
+                decoding="async"
               />
               <span class="marquee__name">{logo.name}</span>
             </div>

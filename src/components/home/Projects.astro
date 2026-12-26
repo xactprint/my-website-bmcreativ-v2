@@ -18,7 +18,9 @@ const projects = [
     description: t.projects.hissabi.description,
     tags: ["Desktop", "React", "SQLite"],
     visual: "hissabi",
-    image: "/images/projects/hissabi.jpg",
+    image: "/images/projects/hissabi.webp",
+    imageWidth: 1283,
+    imageHeight: 815,
     mockupTitle: t.projects.dashboard,
   },
   {
@@ -37,7 +39,9 @@ const projects = [
     description: t.projects.aiCopilot.description,
     tags: ["SaaS", "IA", "E-commerce"],
     visual: "ai_copilot",
-    image: "/images/projects/ai_copilot.jpg",
+    image: "/images/projects/ai_copilot.webp",
+    imageWidth: 1283,
+    imageHeight: 628,
     mockupTitle: t.projects.dashboard,
   },
   {
@@ -47,7 +51,9 @@ const projects = [
     description: t.projects.cvAnalyzer.description,
     tags: ["IA", "Web", "Analyse"],
     visual: "cv_analyzer",
-    image: "/images/projects/cv_analyzer.jpg",
+    image: "/images/projects/cv_analyzer.webp",
+    imageWidth: 1277,
+    imageHeight: 928,
     mockupTitle: t.projects.dashboard,
   },
 ];
@@ -73,9 +79,21 @@ const projects = [
             <span class="work__frame__tag mono">{ui.projects.edition} {project.number}</span>
             <div class="work__sheet">
               {project.image && existsSync(`public${project.image}`) ? (
-                <img src={project.image} alt={project.title} />
+                <img
+                  src={project.image}
+                  alt={`${project.title} — ${project.category}`}
+                  width={project.imageWidth}
+                  height={project.imageHeight}
+                  loading="lazy"
+                  decoding="async"
+                />
               ) : existsSync(`public/images/projects/${project.visual}.png`) ? (
-                <img src={`/images/projects/${project.visual}.png`} alt={project.title} />
+                <img
+                  src={`/images/projects/${project.visual}.png`}
+                  alt={`${project.title} — ${project.category}`}
+                  loading="lazy"
+                  decoding="async"
+                />
               ) : (
                 <div class="mockup">
                   <div class="mockup__top">
