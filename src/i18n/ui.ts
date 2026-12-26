@@ -7,7 +7,7 @@ const ui = {
       right: "Alger, Algérie · 20+ ans de pratique",
     },
     header: {
-      cta: "Ouvrir un dossier",
+      cta: "Demander un devis",
       menu: "Index",
     },
     hero: {
@@ -22,9 +22,9 @@ const ui = {
       plateNote: "Étude & réalisation — BMCreativ",
       metrics: [
         { value: "20+", label: "Années de pratique" },
-        { value: "03", label: "Produits édités" },
-        { value: "05", label: "Académies partenaires" },
-        { value: "03", label: "Langues de travail" },
+        { value: "+200", label: "Projets livrés" },
+        { value: "+500", label: "Apprenants formés" },
+        { value: "+100", label: "Interventions de maintenance" },
       ],
     },
     manifesto: {
@@ -36,7 +36,7 @@ const ui = {
     projects: {
       index: "01",
       eyebrow: "Planches · Réalisations",
-      title: "Trois études, trois outils en service.",
+      title: "Quelques exemples de nos réalisations.",
       subtitle:
         "Chaque produit part d'un cahier des charges précis, puis d'une exécution sans surplus.",
       edition: "Planche",
@@ -103,7 +103,7 @@ const ui = {
       right: "الجزائر · أكثر من 20 سنة خبرة",
     },
     header: {
-      cta: "افتح ملفاً",
+      cta: "اطلب عرض سعر",
       menu: "الفهرس",
     },
     hero: {
@@ -118,9 +118,9 @@ const ui = {
       plateNote: "دراسة وتنفيذ — BMCreativ",
       metrics: [
         { value: "+20", label: "سنة من الممارسة" },
-        { value: "03", label: "منتجات من إصدارنا" },
-        { value: "05", label: "أكاديميات شريكة" },
-        { value: "03", label: "لغات عمل" },
+        { value: "+200", label: "مشروع منجز" },
+        { value: "+500", label: "متعلم تم تكوينهم" },
+        { value: "+100", label: "تدخل في الصيانة" },
       ],
     },
     manifesto: {
@@ -132,7 +132,7 @@ const ui = {
     projects: {
       index: "01",
       eyebrow: "لوحات · الإنجازات",
-      title: "ثلاث دراسات، ثلاث أدوات في الخدمة.",
+      title: "بعض الأمثلة من إنجازاتنا.",
       subtitle:
         "كل منتج يبدأ من دفتر شروط دقيق، ثم تنفيذٌ بلا زيادة ولا نقصان.",
       edition: "لوحة",
@@ -143,7 +143,7 @@ const ui = {
       eyebrow: "الأنظمة",
       title: "الهندسة منهجاً.",
       subtitle:
-        "بنىً مصممة للأعباء الحقيقية، ووضوح الاستعمال، وطول العمر.",
+        "حلول عملية تجمع بين المتانة، وسهولة الاستخدام، والاعتمادية.",
       cta: "افحص احتياجك",
     },
     services: {
@@ -199,7 +199,7 @@ const ui = {
       right: "Algiers, Algeria · 20+ years in practice",
     },
     header: {
-      cta: "Open a dossier",
+      cta: "Request a quote",
       menu: "Index",
     },
     hero: {
@@ -214,9 +214,9 @@ const ui = {
       plateNote: "Study & build — BMCreativ",
       metrics: [
         { value: "20+", label: "Years in practice" },
-        { value: "03", label: "Published products" },
-        { value: "05", label: "Partner academies" },
-        { value: "03", label: "Working languages" },
+        { value: "+200", label: "Projects delivered" },
+        { value: "+500", label: "Learners trained" },
+        { value: "+100", label: "Maintenance interventions" },
       ],
     },
     manifesto: {
@@ -228,7 +228,7 @@ const ui = {
     projects: {
       index: "01",
       eyebrow: "Plates · Selected work",
-      title: "Three studies, three tools at work.",
+      title: "A few examples of our work.",
       subtitle:
         "Every product begins with a precise brief, followed by execution without excess.",
       edition: "Plate",

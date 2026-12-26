@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 660" width="900" height="660" role="img" aria-label="Atelier de formation : quatre pôles et progression pédagogique">
+  <defs>
+    <pattern id="fgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#e2ded2" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="900" height="660" fill="#faf9f5"/>
+  <rect x="14" y="14" width="872" height="632" fill="none" stroke="#1b3278" stroke-opacity="0.35"/>
+
+  <text x="44" y="58" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2.4" fill="#a38347">PL. 02 / CATALOGUE DE FORMATION</text>
+  <text x="856" y="58" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.8" fill="#565e6c">PRATIQUE &amp; PROGRESSION</text>
+  <line x1="44" y1="74" x2="856" y2="74" stroke="#121c36" stroke-opacity="0.2"/>
+
+  <rect x="44" y="96" width="392" height="330" fill="#1b3278"/>
+  <rect x="60" y="112" width="360" height="298" fill="#101e4a"/>
+  <rect x="60" y="112" width="360" height="298" fill="url(#fgrid)" opacity="0.35"/>
+  <text x="78" y="144" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.8" fill="#c9ac74">ATELIER — SESSION PRATIQUE</text>
+
+  <g font-family="IBM Plex Mono, monospace" font-size="10" fill="#a9b6d4">
+    <rect x="78" y="164" width="152" height="8" fill="#faf9f5" opacity="0.85"/>
+    <rect x="78" y="184" width="236" height="6" fill="#a9b6d4" opacity="0.45"/>
+    <rect x="78" y="200" width="204" height="6" fill="#a9b6d4" opacity="0.45"/>
+  </g>
+
+  <g transform="translate(78 228)">
+    <rect x="0" y="0" width="154" height="106" fill="#16265c" stroke="#3a55a0"/>
+    <rect x="44" y="18" width="30" height="54" fill="none" stroke="#c9ac74" stroke-width="2.5" rx="4"/>
+    <rect x="78" y="18" width="30" height="54" fill="none" stroke="#faf9f5" stroke-width="2" opacity="0.7" rx="4"/>
+    <path d="M51 28 h16 M86 28 h14" stroke="#c9ac74" stroke-width="2" opacity="0.8"/>
+    <text x="14" y="92" font-family="IBM Plex Mono, monospace" font-size="9" fill="#a9b6d4">MOBILE</text>
+  </g>
+  <g transform="translate(250 228)">
+    <rect x="0" y="0" width="154" height="106" fill="#16265c" stroke="#3a55a0"/>
+    <rect x="18" y="20" width="52" height="42" fill="none" stroke="#c9ac74" stroke-width="2"/>
+    <rect x="80" y="20" width="54" height="66" fill="none" stroke="#faf9f5" stroke-width="2" opacity="0.7"/>
+    <path d="M24 32 h34 M24 42 h26" stroke="#faf9f5" stroke-width="2" opacity="0.6"/>
+    <text x="14" y="102" font-family="IBM Plex Mono, monospace" font-size="9" fill="#a9b6d4">DESIGN &amp; MOTION</text>
+  </g>
+
+  <g transform="translate(78 352)">
+    <text x="0" y="14" font-family="IBM Plex Mono, monospace" font-size="9" fill="#c9ac74">THÉORIE</text>
+    <rect x="72" y="6" width="70" height="8" fill="#c9ac74"/>
+    <rect x="148" y="6" width="70" height="8" fill="#2a4aa8"/>
+    <rect x="224" y="6" width="70" height="8" fill="#2a4aa8"/>
+    <rect x="300" y="6" width="44" height="8" fill="#3a55a0"/>
+  </g>
+  <g transform="translate(78 378)">
+    <text x="0" y="14" font-family="IBM Plex Mono, monospace" font-size="9" fill="#c9ac74">PRATIQUE</text>
+    <rect x="72" y="6" width="104" height="8" fill="#c9ac74"/>
+    <rect x="182" y="6" width="90" height="8" fill="#2a4aa8"/>
+    <rect x="278" y="6" width="66" height="8" fill="#3a55a0"/>
+  </g>
+
+  <g>
+    <rect x="456" y="96" width="400" height="330" fill="#f3f1ea" stroke="#121c36" stroke-opacity="0.18"/>
+    <rect x="456" y="96" width="400" height="330" fill="url(#fgrid)"/>
+    <text x="478" y="128" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.8" fill="#a38347">LES CINQ PÔLES</text>
+
+    <g font-family="IBM Plex Display, Arial, sans-serif">
+      <g transform="translate(478 144)">
+        <rect x="0" y="0" width="172" height="120" fill="#1b3278"/>
+        <text x="16" y="38" font-size="28" font-weight="700" fill="#c9ac74">A</text>
+        <text x="16" y="70" font-size="15" font-weight="600" fill="#faf9f5">Front End</text>
+        <text x="16" y="92" font-size="12" fill="#a9b6d4">HTML · CSS · React · Vue</text>
+        <text x="16" y="108" font-size="12" fill="#a9b6d4">TypeScript · Tailwind</text>
+      </g>
+      <g transform="translate(662 144)">
+        <rect x="0" y="0" width="172" height="120" fill="#e9e6dc" stroke="#121c36" stroke-opacity="0.2"/>
+        <text x="16" y="38" font-size="28" font-weight="700" fill="#1b3278">B</text>
+        <text x="16" y="70" font-size="15" font-weight="600" fill="#121c36">Back End</text>
+        <text x="16" y="92" font-size="12" fill="#565e6c">PHP · Laravel · Node</text>
+        <text x="16" y="108" font-size="12" fill="#565e6c">Django · REST · Git</text>
+      </g>
+      <g transform="translate(478 276)">
+        <rect x="0" y="0" width="172" height="120" fill="#e9e6dc" stroke="#121c36" stroke-opacity="0.2"/>
+        <text x="16" y="38" font-size="28" font-weight="700" fill="#a38347">C</text>
+        <text x="16" y="70" font-size="15" font-weight="600" fill="#121c36">Mobile</text>
+        <text x="16" y="92" font-size="12" fill="#565e6c">React Native · Flutter</text>
+        <text x="16" y="108" font-size="12" fill="#565e6c">Kotlin</text>
+      </g>
+      <g transform="translate(662 276)">
+        <rect x="0" y="0" width="172" height="120" fill="#a38347"/>
+        <text x="16" y="38" font-size="28" font-weight="700" fill="#121c36">D</text>
+        <text x="16" y="70" font-size="15" font-weight="600" fill="#121c36">Audiovisuel &amp; Data</text>
+        <text x="16" y="92" font-size="12" fill="#121c36">After Effects · Python</text>
+        <text x="16" y="108" font-size="12" fill="#121c36">SQL · Premiere Pro</text>
+      </g>
+    </g>
+  </g>
+
+  <g>
+    <rect x="44" y="452" width="812" height="140" fill="#121c36"/>
+    <text x="68" y="482" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.8" fill="#c9ac74">PARCOURS PÉDAGOGIQUE</text>
+    <line x1="92" y1="540" x2="808" y2="540" stroke="#3a4667" stroke-width="1.5"/>
+    <g>
+      <circle cx="112" cy="540" r="9" fill="#c9ac74"/>
+      <circle cx="344" cy="540" r="9" fill="#1b3278" stroke="#c9ac74" stroke-width="2"/>
+      <circle cx="576" cy="540" r="9" fill="#1b3278" stroke="#c9ac74" stroke-width="2"/>
+      <circle cx="792" cy="540" r="9" fill="#faf9f5"/>
+    </g>
+    <g font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.2" fill="#faf9f5">
+      <text x="86" y="574">THÉORIE</text>
+      <text x="316" y="574">PRATIQUE</text>
+      <text x="540" y="574">MINI-PROJETS</text>
+      <text x="744" y="574" fill="#c9ac74">AUTONOMIE</text>
+    </g>
+    <text x="808" y="512" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="#8ea0c8">5 PÔLES DE FORMATION</text>
+  </g>
+
+  <text x="44" y="634" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.6" fill="#565e6c">ÉTUDE &amp; RÉALISATION — BMCREATIV</text>
+  <text x="856" y="634" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.6" fill="#a38347">FORMATION PROFESSIONNELLE</text>
+</svg>

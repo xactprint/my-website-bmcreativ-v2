@@ -1,0 +1,23 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Coaching from "../../components/coaching/Coaching.astro";
+import Contact from "../../components/home/Contact.astro";
+import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+import { getCoachingContent } from "../../i18n/coaching";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const c = getCoachingContent(lang);
+---
+
+<MainLayout
+  lang={lang}
+  title={c.metaTitle}
+  description={c.metaDescription}
+  path="coaching-mentorat/"
+>
+  <main>
+    <Coaching lang={lang} />
+    <Contact t={t} />
+  </main>
+</MainLayout>

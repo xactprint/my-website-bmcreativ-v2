@@ -1,0 +1,23 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Formations from "../../components/formations/Formations.astro";
+import Contact from "../../components/home/Contact.astro";
+import { getLangFromUrl, useTranslations } from "../../i18n/utils";
+import { getFormationsContent } from "../../i18n/formations";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const c = getFormationsContent(lang);
+---
+
+<MainLayout
+  lang={lang}
+  title={c.metaTitle}
+  description={c.metaDescription}
+  path="formations/"
+>
+  <main>
+    <Formations lang={lang} />
+    <Contact t={t} />
+  </main>
+</MainLayout>

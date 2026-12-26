@@ -1,24 +1,37 @@
 ---
 import { getLangFromUrl, useTranslations } from "../../i18n/utils";
 import { getUI } from "../../i18n/ui";
-import Seal from "../common/Seal.astro";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const ui = getUI(lang);
+const subpage = Astro.url.pathname.includes("/coaching-mentorat")
+  ? "coaching-mentorat/"
+  : Astro.url.pathname.includes("/formations")
+    ? "formations/"
+    : "";
 
 const links = [
-  { href: `/${lang}/`, label: t.navigation.home, index: "—" },
-  { href: "#projects", label: t.navigation.projects, index: "01" },
-  { href: "#solutions", label: t.navigation.solutions, index: "02" },
-  { href: "#services", label: t.navigation.services, index: "03" },
+  { href: `/${lang}/#projects`, label: t.navigation.projects, index: "01" },
+  { href: `/${lang}/#solutions`, label: t.navigation.solutions, index: "02" },
+  { href: `/${lang}/#services`, label: t.navigation.services, index: "03" },
   {
-    href: "#academies",
+    href: `/${lang}/formations/`,
     label: { fr: "Formations", ar: "التكوين", en: "Training" }[lang],
     index: "04",
   },
-  { href: "#about", label: t.navigation.about, index: "06" },
-  { href: "#contact", label: t.navigation.contact, index: "07" },
+  {
+    href: `/${lang}/#motion`,
+    label: { fr: "Mouvement", ar: "الحركة", en: "Motion" }[lang],
+    index: "05",
+  },
+  {
+    href: `/${lang}/coaching-mentorat/`,
+    label: { fr: "Coaching", ar: "التدريب", en: "Coaching" }[lang],
+    index: "08",
+  },
+  { href: `/${lang}/#about`, label: t.navigation.about, index: "06" },
+  { href: `/${lang}/#contact`, label: t.navigation.contact, index: "07" },
 ];
 ---
 
@@ -32,7 +45,7 @@ const links = [
 <header class="header" id="top">
   <div class="container header__inner">
     <a href={`/${lang}/`} class="brand" aria-label={`BMCreativ — ${t.navigation.home}`}>
-      <Seal class="stamp" />
+      <img class="stamp" src="/images/logo_bmcreativ.jpg" alt="" width="44" height="44" />
       <span class="brand__text">
         <span class="brand__name"><b>BM</b>CREATIV</span>
         <span class="brand__sub">{ui.topbar.left}</span>
@@ -40,12 +53,8 @@ const links = [
     </a>
 
     <nav class="nav" id="main-navigation" aria-label={t.navigation.label}>
-      {links.map((link, i) => (
-        <a
-          href={link.href}
-          class="nav__link"
-          aria-current={i === 0 ? "page" : undefined}
-        >
+      {links.map((link) => (
+        <a href={link.href} class="nav__link">
           <span class="nav__index" dir="ltr">{link.index}</span>{link.label}
         </a>
       ))}
@@ -54,17 +63,17 @@ const links = [
     <div class="header__tools">
       <div class="lang" aria-label="Language selector">
         <a
-          href="/fr/"
+          href={`/fr/${subpage}`}
           class:list={["lang__link", { "lang__link--active": lang === "fr" }]}
           aria-current={lang === "fr" ? "page" : undefined}
         >FR</a>
         <a
-          href="/ar/"
+          href={`/ar/${subpage}`}
           class:list={["lang__link", { "lang__link--active": lang === "ar" }]}
           aria-current={lang === "ar" ? "page" : undefined}
         >AR</a>
         <a
-          href="/en/"
+          href={`/en/${subpage}`}
           class:list={["lang__link", { "lang__link--active": lang === "en" }]}
           aria-current={lang === "en" ? "page" : undefined}
         >EN</a>

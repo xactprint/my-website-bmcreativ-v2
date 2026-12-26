@@ -8,12 +8,14 @@ interface Props {
   title?: string;
   description?: string;
   lang?: "fr" | "ar" | "en";
+  path?: string;
 }
 
 const {
   title = "BMCreativ | Digital Solutions & Creative Technologies",
   description = "BMCreativ accompagne les entreprises dans leur transformation digitale : développement web, design et formation professionnelle.",
   lang = "fr",
+  path = "",
 } = Astro.props;
 
 // Direction d'affichage
@@ -22,15 +24,18 @@ const direction = lang === "ar" ? "rtl" : "ltr";
 // Domaine officiel
 const siteUrl = "https://www.bmcreativ.com";
 
+// Chemin de la page sans la langue
+const pagePath = path ? (path.endsWith("/") ? path : `${path}/`) : "";
+
 // URL canonique de la page
-const canonicalURL = new URL(`/${lang}/`, siteUrl);
+const canonicalURL = new URL(`/${lang}/${pagePath}`, siteUrl);
 
 // Versions linguistiques
 const languages = {
-  "fr-DZ": "/fr/",
-  "ar-DZ": "/ar/",
-  en: "/en/",
-  "x-default": "/fr/",
+  "fr-DZ": `/fr/${pagePath}`,
+  "ar-DZ": `/ar/${pagePath}`,
+  en: `/en/${pagePath}`,
+  "x-default": `/fr/${pagePath}`,
 };
 
 // Locale Open Graph
@@ -110,5 +115,58 @@ const t = useTranslations(lang);
     <Header />
     <slot />
     <Footer t={t} />
+
+    <script>
+      const groups: Array<[string, number]> = [
+        [".hero__content > *", 2],
+        [".hero__plate", 0],
+        [".fiche__item", 3],
+        [".coach-hero__grid > *", 1],
+        [".coach-service", 3],
+        [".training-pole", 3],
+        [".modalities > *", 1],
+        [".coach-plans__note", 0],
+        [".coach-note", 0],
+        [".manifesto__inner > *", 2],
+        [".dossier-head", 0],
+        [".work", 0],
+        [".system", 3],
+        [".craft__row", 3],
+        [".partners__caption", 0],
+        [".partners__action", 0],
+        [".calibration > *", 1],
+        [".bureau > div", 1],
+        [".contact__grid > *", 1],
+      ];
+
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (reduced) {
+        document.querySelectorAll(groups.map(([sel]) => sel).join(",")).forEach((el) => {
+          el.classList.add("reveal", "is-visible");
+        });
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+        );
+
+        groups.forEach(([selector, stagger]) => {
+          document.querySelectorAll<HTMLElement>(selector).forEach((el, i) => {
+            el.classList.add("reveal");
+            if (stagger > 0) {
+              el.style.setProperty("--reveal-delay", `${Math.min(i, stagger) * 70}ms`);
+            }
+            observer.observe(el);
+          });
+        });
+      }
+    </script>
   </body>
 </html>

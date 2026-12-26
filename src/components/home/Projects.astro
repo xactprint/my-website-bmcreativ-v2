@@ -17,7 +17,8 @@ const projects = [
     title: t.projects.hissabi.title,
     description: t.projects.hissabi.description,
     tags: ["Desktop", "React", "SQLite"],
-    visual: "invoice",
+    visual: "hissabi",
+    image: "/images/projects/hissabi.jpg",
     mockupTitle: t.projects.dashboard,
   },
   {
@@ -31,12 +32,23 @@ const projects = [
   },
   {
     number: "03",
-    category: t.projects.bmStock.category,
-    title: t.projects.bmStock.title,
-    description: t.projects.bmStock.description,
-    tags: ["React", "SQLite", "Gestion"],
-    visual: "pharmacy",
-    mockupTitle: t.projects.inventory,
+    category: t.projects.aiCopilot.category,
+    title: t.projects.aiCopilot.title,
+    description: t.projects.aiCopilot.description,
+    tags: ["SaaS", "IA", "E-commerce"],
+    visual: "ai_copilot",
+    image: "/images/projects/ai_copilot.jpg",
+    mockupTitle: t.projects.dashboard,
+  },
+  {
+    number: "04",
+    category: t.projects.cvAnalyzer.category,
+    title: t.projects.cvAnalyzer.title,
+    description: t.projects.cvAnalyzer.description,
+    tags: ["IA", "Web", "Analyse"],
+    visual: "cv_analyzer",
+    image: "/images/projects/cv_analyzer.jpg",
+    mockupTitle: t.projects.dashboard,
   },
 ];
 ---
@@ -60,7 +72,9 @@ const projects = [
           <div class="work__frame draft--blue" dir="ltr">
             <span class="work__frame__tag mono">{ui.projects.edition} {project.number}</span>
             <div class="work__sheet">
-              {existsSync(`public/images/projects/${project.visual}.png`) ? (
+              {project.image && existsSync(`public${project.image}`) ? (
+                <img src={project.image} alt={project.title} />
+              ) : existsSync(`public/images/projects/${project.visual}.png`) ? (
                 <img src={`/images/projects/${project.visual}.png`} alt={project.title} />
               ) : (
                 <div class="mockup">
@@ -70,7 +84,7 @@ const projects = [
                   </div>
                   <div class="mockup__content">
                     <div class="mockup__title">{project.mockupTitle}</div>
-                    {project.visual === "invoice" && (
+                    {project.visual === "hissabi" && (
                       <>
                         <div class="mockup__stats"><span></span><span></span><span></span></div>
                         <div class="mockup__line"></div>

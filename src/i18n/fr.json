@@ -81,10 +81,15 @@
       "description": "Une solution intelligente pour faciliter la confirmation et le suivi des commandes e-commerce.",
       "category": "E-commerce & SaaS"
     },
-    "bmStock": {
-      "title": "BM Stock Pharmacie",
-      "description": "Une solution de gestion des stocks pharmaceutiques pensée pour les besoins des pharmacies.",
-      "category": "Logiciel métier"
+    "aiCopilot": {
+      "title": "AI-Ecommerce-Copilot",
+      "description": "Un copilote intelligent pour accompagner les e-commerçants dans la gestion de leurs commandes et de leur boutique.",
+      "category": "E-commerce & IA"
+    },
+    "cvAnalyzer": {
+      "title": "CV-Analyzer",
+      "description": "Un outil d'analyse de CV assisté par IA pour évaluer et trier les candidatures rapidement.",
+      "category": "RH & Intelligence artificielle"
     },
     "cta": "Discutons de votre projet"
   },
@@ -92,9 +97,9 @@
     "title": "À PROPOS DE BMCREATIV",
     "subtitle": "La technologie au service de vos ambitions.",
     "headline": "au service de vos projets digitaux.",
-    "description": "BMCreativ est une agence digitale qui associe expertise technologique, créativité et innovation pour accompagner les entreprises dans leur transformation numérique.",
-    "paragraph1": "Forte de plus de deux décennies d'expérience dans l'univers du numérique, notre approche repose sur la compréhension des besoins, la recherche de solutions pertinentes et la réalisation de projets concrets.",
-    "paragraph2": "Du développement logiciel au design digital, en passant par la formation professionnelle, BMCreativ met la technologie au service de la performance et de la croissance.",
+    "description": "BMCreativ est une marque indépendante de services numériques, fondée et développée par Bennamane Mourad, entrepreneur individuel et professionnel du digital.",
+    "paragraph1": "Avec plus de deux décennies d'expérience dans les domaines de l'informatique, du développement logiciel, du design digital et de la formation professionnelle, BMCreativ accompagne les entreprises, les professionnels et les porteurs de projets dans la conception et la réalisation de leurs solutions numériques.",
+    "paragraph2": "À travers une approche fondée sur l'expertise, la créativité et l'innovation, BMCreativ propose des solutions adaptées aux besoins de chaque client, en mettant la technologie au service de la performance et du développement des activités.",
     "experience": "Plus de 20 ans d'expérience",
     "experienceLabel": "Années d'expérience",
     "experienceDescription": "Dans l'univers du numérique",
@@ -143,11 +148,15 @@
     "submit": "Envoyer le message",
     "whatsappLabel": "WhatsApp",
     "whatsappAction": "Discuter avec BMCreativ",
+    "phoneLabel": "Mobile",
     "locationLabel": "Localisation",
     "locationValue": "Algérie",
     "note": "Transformons ensemble vos idées en solutions concrètes.",
     "formTitle": "Envoyez-nous un message",
-    "formNote": "L'envoi ouvrira votre logiciel de messagerie.",
+    "formNote": "Votre message est transmis directement à notre équipe.",
+    "formSending": "Envoi en cours…",
+    "formSuccess": "Message envoyé. Merci, nous vous répondrons rapidement.",
+    "formError": "L'envoi a échoué. Veuillez réessayer ou écrire à xactprint@gmail.com.",
     "bodyName": "Nom",
     "bodyEmail": "E-mail",
     "bodySubject": "Sujet",

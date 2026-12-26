@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 660" width="900" height="660" role="img" aria-label="Parcours d'accompagnement : comprendre, structurer, construire, maîtriser">
+  <defs>
+    <pattern id="cgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#e2ded2" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="900" height="660" fill="#faf9f5"/>
+  <rect x="14" y="14" width="872" height="632" fill="none" stroke="#1b3278" stroke-opacity="0.35"/>
+
+  <text x="44" y="58" font-family="IBM Plex Mono, monospace" font-size="12" letter-spacing="2.4" fill="#a38347">PL. 01 / PARCOURS PFE</text>
+  <text x="856" y="58" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.8" fill="#565e6c">DE L'IDÉE À LA MAÎTRISE</text>
+  <line x1="44" y1="74" x2="856" y2="74" stroke="#121c36" stroke-opacity="0.2"/>
+
+  <rect x="44" y="98" width="500" height="356" fill="#f3f1ea" stroke="#121c36" stroke-opacity="0.18"/>
+  <rect x="44" y="98" width="500" height="356" fill="url(#cgrid)"/>
+
+  <path d="M104 372 C188 372 196 212 320 212 C430 212 428 150 520 150" fill="none" stroke="#1b3278" stroke-width="2" stroke-dasharray="6 6" opacity="0.5"/>
+  <path d="M104 392 C220 392 200 250 340 250 C450 250 440 310 544 310" fill="none" stroke="#a38347" stroke-width="2.5" stroke-linecap="round"/>
+
+  <g>
+    <circle cx="104" cy="392" r="27" fill="#1b3278"/>
+    <text x="104" y="398" text-anchor="middle" font-family="IBM Plex Display, Arial, sans-serif" font-size="20" font-weight="700" fill="#faf9f5">01</text>
+    <circle cx="242" cy="322" r="27" fill="#1b3278"/>
+    <text x="242" y="328" text-anchor="middle" font-family="IBM Plex Display, Arial, sans-serif" font-size="20" font-weight="700" fill="#faf9f5">02</text>
+    <circle cx="392" cy="300" r="27" fill="#1b3278"/>
+    <text x="392" y="306" text-anchor="middle" font-family="IBM Plex Display, Arial, sans-serif" font-size="20" font-weight="700" fill="#faf9f5">03</text>
+    <circle cx="536" cy="310" r="27" fill="#a38347"/>
+    <text x="536" y="316" text-anchor="middle" font-family="IBM Plex Display, Arial, sans-serif" font-size="20" font-weight="700" fill="#121c36">04</text>
+  </g>
+
+  <g font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.2" fill="#121c36">
+    <text x="72" y="440">COMPRENDRE</text>
+    <text x="212" y="368">STRUCTURER</text>
+    <text x="362" y="346">CONSTRUIRE</text>
+    <text x="506" y="356" fill="#a38347">MAÎTRISER</text>
+  </g>
+
+  <g>
+    <rect x="572" y="98" width="284" height="160" fill="#1b3278"/>
+    <rect x="588" y="114" width="252" height="128" fill="#101e4a"/>
+    <text x="604" y="142" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.8" fill="#c9ac74">CAHIER DES CHARGES</text>
+    <rect x="604" y="158" width="164" height="8" fill="#faf9f5" opacity="0.85"/>
+    <rect x="604" y="178" width="210" height="6" fill="#a9b6d4" opacity="0.5"/>
+    <rect x="604" y="194" width="186" height="6" fill="#a9b6d4" opacity="0.5"/>
+    <rect x="604" y="210" width="200" height="6" fill="#a9b6d4" opacity="0.35"/>
+    <rect x="604" y="224" width="120" height="6" fill="#c9ac74"/>
+  </g>
+
+  <g>
+    <rect x="572" y="274" width="284" height="180" fill="#e9e6dc" stroke="#121c36" stroke-opacity="0.18"/>
+    <text x="590" y="300" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.8" fill="#a38347">LIVRABLES</text>
+
+    <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#121c36">
+      <rect x="590" y="314" width="14" height="14" fill="#1b3278"/>
+      <path d="M594 321 l3 3 l5 -6" fill="none" stroke="#faf9f5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="616" y="326">Cadrage &amp; analyse</text>
+
+      <rect x="590" y="344" width="14" height="14" fill="#1b3278"/>
+      <path d="M594 351 l3 3 l5 -6" fill="none" stroke="#faf9f5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="616" y="356">Conception UML</text>
+
+      <rect x="590" y="374" width="14" height="14" fill="#1b3278"/>
+      <path d="M594 381 l3 3 l5 -6" fill="none" stroke="#faf9f5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="616" y="386">Développement</text>
+
+      <rect x="590" y="404" width="14" height="14" fill="#a38347"/>
+      <path d="M594 411 l3 3 l5 -6" fill="none" stroke="#121c36" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="616" y="416">Soutenance</text>
+    </g>
+  </g>
+
+  <g>
+    <rect x="44" y="476" width="812" height="128" fill="#1b3278"/>
+    <text x="68" y="506" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.8" fill="#c9ac74">SESSION DE TRAVAIL</text>
+
+    <g transform="translate(68 522)">
+      <rect x="0" y="0" width="172" height="62" fill="#101e4a" stroke="#3a55a0"/>
+      <text x="16" y="24" font-family="IBM Plex Mono, monospace" font-size="9" fill="#a9b6d4">TECHNO</text>
+      <text x="16" y="46" font-family="IBM Plex Display, Arial, sans-serif" font-size="18" font-weight="600" fill="#faf9f5">React · Laravel</text>
+    </g>
+    <g transform="translate(256 522)">
+      <rect x="0" y="0" width="172" height="62" fill="#101e4a" stroke="#3a55a0"/>
+      <text x="16" y="24" font-family="IBM Plex Mono, monospace" font-size="9" fill="#a9b6d4">MÉTHODE</text>
+      <text x="16" y="46" font-family="IBM Plex Display, Arial, sans-serif" font-size="18" font-weight="600" fill="#faf9f5">Pratique guidée</text>
+    </g>
+    <g transform="translate(444 522)">
+      <rect x="0" y="0" width="172" height="62" fill="#101e4a" stroke="#3a55a0"/>
+      <text x="16" y="24" font-family="IBM Plex Mono, monospace" font-size="9" fill="#a9b6d4">RYTHME</text>
+      <text x="16" y="46" font-family="IBM Plex Display, Arial, sans-serif" font-size="18" font-weight="600" fill="#faf9f5">Étape par étape</text>
+    </g>
+    <g transform="translate(632 522)">
+      <rect x="0" y="0" width="200" height="62" fill="#c9ac74"/>
+      <text x="16" y="24" font-family="IBM Plex Mono, monospace" font-size="9" fill="#121c36">OBJECTIF</text>
+      <text x="16" y="46" font-family="IBM Plex Display, Arial, sans-serif" font-size="18" font-weight="700" fill="#121c36">Autonomie</text>
+    </g>
+  </g>
+
+  <text x="44" y="634" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.6" fill="#565e6c">ÉTUDE &amp; RÉALISATION — BMCREATIV</text>
+  <text x="856" y="634" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.6" fill="#a38347">COACHING &amp; MENTORAT</text>
+</svg>

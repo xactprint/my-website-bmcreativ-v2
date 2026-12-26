@@ -81,10 +81,15 @@
       "description": "An intelligent solution for simplifying e-commerce order confirmation and tracking.",
       "category": "E-commerce & SaaS"
     },
-    "bmStock": {
-      "title": "BM Stock Pharmacie",
-      "description": "An inventory management solution designed to meet the needs of pharmacies.",
-      "category": "Business Software"
+    "aiCopilot": {
+      "title": "AI-Ecommerce-Copilot",
+      "description": "An intelligent copilot helping e-merchants manage their orders and their store.",
+      "category": "E-commerce & AI"
+    },
+    "cvAnalyzer": {
+      "title": "CV-Analyzer",
+      "description": "An AI-assisted CV analysis tool to evaluate and shortlist applications quickly.",
+      "category": "HR & Artificial Intelligence"
     },
     "cta": "Let's discuss your project"
   },
@@ -143,11 +148,15 @@
     "submit": "Send message",
     "whatsappLabel": "WhatsApp",
     "whatsappAction": "Chat with BMCreativ",
+    "phoneLabel": "Mobile",
     "locationLabel": "Location",
     "locationValue": "Algeria",
     "note": "Let's turn your ideas into practical solutions together.",
     "formTitle": "Send us a message",
-    "formNote": "Your email application will open to send your message.",
+    "formNote": "Your message is sent directly to our team.",
+    "formSending": "Sending…",
+    "formSuccess": "Message sent. Thank you, we will reply shortly.",
+    "formError": "Sending failed. Please try again or write to xactprint@gmail.com.",
     "bodyName": "Name",
     "bodyEmail": "Email",
     "bodySubject": "Subject",

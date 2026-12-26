@@ -15,15 +15,18 @@ const whatsapp = "213661547273";
 
 <section class="section section--dark draft--blue" id="contact">
   <div class="container">
-    <div class="contact__head">
-      <div>
+    <div class="dossier-head">
+      <div class="dossier-head__code">
         <span class="eyebrow" dir="ltr">{ui.contact.index} / {ui.contact.eyebrow}</span>
-        <h2 class="contact__title">
+        <div class="dossier-head__ruler" aria-hidden="true"></div>
+      </div>
+      <div>
+        <h2 class="dossier-head__title contact__title">
           {ui.contact.headingLead}
           <em>{ui.contact.headingEmphasis}</em>
         </h2>
+        <p class="lead dossier-head__subtitle">{t.contact.subtitle}</p>
       </div>
-      <p class="lead">{t.contact.subtitle}</p>
     </div>
 
     <div class="contact__grid">
@@ -52,6 +55,14 @@ const whatsapp = "213661547273";
           </span>
         </a>
 
+        <a class="contact__item" href="tel:+213661547273">
+          <span class="contact__icon" aria-hidden="true">☎</span>
+          <span>
+            <small>{t.contact.phoneLabel}</small>
+            <strong>+213 (0) 661 54 72 73</strong>
+          </span>
+        </a>
+
         <div class="contact__item">
           <span class="contact__icon" aria-hidden="true">⌖</span>
           <span>
@@ -69,11 +80,11 @@ const whatsapp = "213661547273";
         <form
           id="contact-form"
           class="contact__form"
-          data-label-name={t.contact.bodyName}
-          data-label-email={t.contact.bodyEmail}
-          data-label-subject={t.contact.bodySubject}
-          data-label-message={t.contact.bodyMessage}
+          data-sending={t.contact.formSending}
+          data-success={t.contact.formSuccess}
+          data-error={t.contact.formError}
         >
+          <input type="text" name="_honey" class="contact__honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <div class="field">
             <label for="name">{t.contact.nameLabel}</label>
             <input type="text" id="name" name="name" placeholder={t.contact.name} required />
@@ -105,6 +116,7 @@ const whatsapp = "213661547273";
             {ui.contact.cta}
             <span class="btn__arrow" aria-hidden="true">→</span>
           </button>
+          <p class="contact__form-status" role="status" aria-live="polite" hidden></p>
           <p class="contact__form-note">{t.contact.formNote}</p>
         </form>
       </div>
@@ -115,28 +127,58 @@ const whatsapp = "213661547273";
 <script>
   const contactForm = document.querySelector<HTMLFormElement>("#contact-form");
 
-  contactForm?.addEventListener("submit", (event) => {
+  contactForm?.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    const formData = new FormData(contactForm);
+    const form = contactForm;
+    const status = form.querySelector<HTMLElement>(".contact__form-status");
+    const submit = form.querySelector<HTMLButtonElement>(".contact__submit");
+    const formData = new FormData(form);
     const name = String(formData.get("name") ?? "");
-    const senderEmail = String(formData.get("email") ?? "");
+    const email = String(formData.get("email") ?? "");
     const subject = String(formData.get("subject") ?? "");
     const message = String(formData.get("message") ?? "");
-    const labels = contactForm.dataset;
 
-    const body = [
-      `${labels.labelName} : ${name}`,
-      `${labels.labelEmail} : ${senderEmail}`,
-      `${labels.labelSubject} : ${subject}`,
-      "",
-      `${labels.labelMessage} :`,
-      message,
-    ].join("\n");
+    const showStatus = (text: string, state: "sending" | "success" | "error") => {
+      if (!status) return;
+      status.hidden = false;
+      status.textContent = text;
+      status.dataset.state = state;
+    };
 
-    const mailto = new URL("mailto:contact@bmcreativ.com");
-    mailto.searchParams.set("subject", `[BMCreativ] ${subject}`);
-    mailto.searchParams.set("body", body);
-    window.location.href = mailto.toString();
+    submit?.setAttribute("disabled", "true");
+    showStatus(form.dataset.sending ?? "…", "sending");
+
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/xactprint@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          subject,
+          message,
+          _subject: `[BMCreativ] ${subject}`,
+          _template: "table",
+          _replyto: email,
+        }),
+      });
+
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok || result.success === false || result.success === "false") {
+        throw new Error(result.message ?? "Send failed");
+      }
+
+      form.reset();
+      showStatus(form.dataset.success ?? "OK", "success");
+    } catch {
+      showStatus(form.dataset.error ?? "Error", "error");
+    } finally {
+      submit?.removeAttribute("disabled");
+    }
   });
 </script>

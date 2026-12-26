@@ -2,7 +2,6 @@
 import { existsSync } from "node:fs";
 import { getLangFromUrl, useTranslations } from "../../i18n/utils";
 import { getUI } from "../../i18n/ui";
-import Seal from "../common/Seal.astro";
 
 interface Props {
   t: ReturnType<typeof useTranslations>;
@@ -11,7 +10,7 @@ interface Props {
 const { t } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const ui = getUI(lang);
-const shot = existsSync("public/images/projects/invoice.png");
+const shot = existsSync("public/images/projects/hissabi.jpg");
 ---
 
 <section class="hero draft">
@@ -39,14 +38,14 @@ const shot = existsSync("public/images/projects/invoice.png");
       <div class="hero__plate">
         <figure class="plate draft--blue" dir="ltr">
           <div class="plate__head">
-            <Seal class="plate__seal" tone="light" />
+            <img class="plate__seal" src="/images/logo_bmcreativ.jpg" alt="" width="32" height="32" />
             <span class="mono">{ui.hero.plateLabel}</span>
           </div>
           <div class="plate__sheet">
             <div class="plate__visual">
               {
                 shot ? (
-                  <img src="/images/projects/invoice.png" alt={ui.hero.plateCaption} />
+                  <img src="/images/projects/hissabi.jpg" alt={ui.hero.plateCaption} />
                 ) : (
                   <div class="mockup">
                     <div class="mockup__top">

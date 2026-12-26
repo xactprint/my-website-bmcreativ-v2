@@ -1,0 +1,183 @@
+---
+import type { Lang } from "../../i18n/utils";
+import { getFormationsContent } from "../../i18n/formations";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = getFormationsContent(lang);
+---
+
+<section class="section coach-hero draft">
+  <div class="container">
+    <div class="coach-hero__grid">
+      <div>
+        <span class="eyebrow">{c.hero.eyebrow}</span>
+        <h1 class="coach-hero__title">{c.hero.title}</h1>
+        <p class="coach-hero__subtitle">{c.hero.subtitle}</p>
+        <div class="coach-hero__body">
+          {c.hero.paragraphs.map((paragraph) => <p class="lead">{paragraph}</p>)}
+        </div>
+        <div class="work__tags coach-domains">
+          {c.hero.domains.map((domain) => <span>{domain}</span>)}
+        </div>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#contact">
+            {c.hero.ctaPrimary}
+            <span class="btn__arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn--outline" href="#catalogue">{c.hero.ctaSecondary}</a>
+        </div>
+      </div>
+
+      <figure class="coach-hero__figure" dir="ltr">
+        <img
+          src="/images/formations/formations-hero.svg"
+          alt={c.hero.visualAlt}
+          width="900"
+          height="660"
+        />
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="formateur">
+  <div class="container">
+    <div class="dossier-head">
+      <div class="dossier-head__code">
+        <span class="eyebrow" dir="ltr">{c.trainer.index} / {c.trainer.eyebrow}</span>
+        <div class="dossier-head__ruler" aria-hidden="true"></div>
+      </div>
+      <div>
+        <h2 class="dossier-head__title">{c.trainer.title}</h2>
+        <p class="lead dossier-head__subtitle">{c.trainer.subtitle}</p>
+      </div>
+    </div>
+
+    <div class="bureau">
+      <div>
+        {c.trainer.paragraphs.map((paragraph) => <p class="bureau__text">{paragraph}</p>)}
+      </div>
+      <div>
+        <div class="bureau__figure">
+          <strong>{c.trainer.figureValue}</strong>
+          <small>{c.trainer.figureLabel}</small>
+        </div>
+        <span class="eyebrow expertise__label">{c.trainer.domainsLabel}</span>
+        <div class="work__tags coach-domains">
+          {c.hero.domains.map((domain) => <span>{domain}</span>)}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper" id="catalogue">
+  <div class="container">
+    <div class="dossier-head">
+      <div class="dossier-head__code">
+        <span class="eyebrow" dir="ltr">{c.catalog.index} / {c.catalog.eyebrow}</span>
+        <div class="dossier-head__ruler" aria-hidden="true"></div>
+      </div>
+      <div>
+        <h2 class="dossier-head__title">{c.catalog.title}</h2>
+        <p class="lead dossier-head__subtitle">{c.catalog.subtitle}</p>
+      </div>
+    </div>
+
+    <div class="training-poles">
+      {c.catalog.poles.map((pole) => (
+        <article class="training-pole">
+          <div class="training-pole__head">
+            <span class="training-pole__letter mono" dir="ltr">{pole.letter}</span>
+            <h3>{pole.title}</h3>
+          </div>
+          <div class="training-pole__list">
+            {pole.items.map((item) => (
+              <div class="training-item">
+                <strong>{item.name}</strong>
+                <span>{item.objective}</span>
+              </div>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section section--dark draft--blue" id="methode">
+  <div class="container">
+    <div class="dossier-head">
+      <div class="dossier-head__code">
+        <span class="eyebrow" dir="ltr">{c.method.index} / {c.method.eyebrow}</span>
+        <div class="dossier-head__ruler" aria-hidden="true"></div>
+      </div>
+      <div>
+        <h2 class="dossier-head__title">{c.method.title}</h2>
+        <p class="lead dossier-head__subtitle">{c.method.subtitle}</p>
+      </div>
+    </div>
+
+    <div class="systems">
+      {c.method.steps.map((step) => (
+        <article class="system">
+          <span class="system__number" dir="ltr">{step.number}</span>
+          <h3>{step.title}</h3>
+          <p>{step.description}</p>
+        </article>
+      ))}
+    </div>
+
+    <p class="coach-plans__note">{c.method.note}</p>
+  </div>
+</section>
+
+<section class="section" id="modalites">
+  <div class="container">
+    <div class="dossier-head">
+      <div class="dossier-head__code">
+        <span class="eyebrow" dir="ltr">{c.modalities.index} / {c.modalities.eyebrow}</span>
+        <div class="dossier-head__ruler" aria-hidden="true"></div>
+      </div>
+      <div>
+        <h2 class="dossier-head__title">{c.modalities.title}</h2>
+        <p class="lead dossier-head__subtitle">{c.modalities.subtitle}</p>
+      </div>
+    </div>
+
+    <div class="modalities">
+      <div>
+        {c.modalities.items.map((item) => (
+          <article class="expertise__item">
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="pricing">
+        <h3>{c.modalities.pricingTitle}</h3>
+        <div class="pricing__row pricing__row--head">
+          <span class="mono">{c.modalities.pricingDesignation}</span>
+          <span class="mono">{c.modalities.pricingRate}</span>
+        </div>
+        {c.modalities.pricing.map((row) => (
+          <div class:list={["pricing__row", { "pricing__row--accent": row.accent }]}>
+            <span>{row.label}</span>
+            <strong>{row.price}</strong>
+          </div>
+        ))}
+        <h3 class="pricing__conditions-title">{c.modalities.conditionsTitle}</h3>
+        <ul class="pricing__conditions">
+          {c.modalities.conditions.map((condition) => <li>{condition}</li>)}
+        </ul>
+      </div>
+    </div>
+
+    <p class="coach-note">{c.modalities.note}</p>
+  </div>
+</section>
